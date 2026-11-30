@@ -40,7 +40,7 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Claude Fable 5.1 | `claude-fable-5-1` | $10.00 | $50.00 | $0.25 | $12.50 | Anonymized |
 | Claude Fable 5.2 | `claude-fable-5-2` | $8.00 | $40.00 | $0.20 | $10.00 | Anonymized |
 | Claude Haiku 5.5 | `claude-haiku-5-5` | $0.10 | $0.50 | $0.01 | $0.125 | Anonymized |
-| Claude Opus 4.5 | `claude-opus-4-5` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
+| Claude Opus 4.5 (Retiring) | `claude-opus-4-5` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
 | Claude Opus 4.6 | `claude-opus-4-6` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
 | Claude Opus 4.7 | `claude-opus-4-7` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
 | Claude Opus 4.8 | `claude-opus-4-8` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
@@ -93,10 +93,10 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Google Gemma 3 27B Instruct | `google-gemma-3-27b-it` | $0.12 | $0.20 | — | — | Private |
 | Google Gemma 4 26B A4B Instruct | `google-gemma-4-26b-a4b-it` | $0.13 | $0.40 | $0.05 | — | Private |
 | Google Gemma 4 31B Instruct | `google-gemma-4-31b-it` | $0.12 | $0.36 | $0.05 | — | Private |
-| GPT-4o | `openai-gpt-4o-2024-11-20` | $2.50 | $10.00 | $1.25 | — | Anonymized |
-| GPT-4o Mini | `openai-gpt-4o-mini-2024-07-18` | $0.15 | $0.60 | $0.075 | — | Anonymized |
+| GPT-4o (Retiring) | `openai-gpt-4o-2024-11-20` | $2.50 | $10.00 | $1.25 | — | Anonymized |
+| GPT-4o Mini (Retiring) | `openai-gpt-4o-mini-2024-07-18` | $0.15 | $0.60 | $0.075 | — | Anonymized |
 | GPT-5.2 | `openai-gpt-52` | $1.75 | $14.00 | $0.175 | — | Anonymized |
-| GPT-5.3 Codex | `openai-gpt-53-codex` | $1.75 | $14.00 | $0.175 | — | Anonymized |
+| GPT-5.3 Codex (Retiring) | `openai-gpt-53-codex` | $1.75 | $14.00 | $0.175 | — | Anonymized |
 | GPT-5.4 | `openai-gpt-54` | $2.50 | $15.00 | $0.25 | — | Anonymized |
 | GPT-5.4 Mini | `openai-gpt-54-mini` | $0.75 | $4.50 | $0.075 | — | Anonymized |
 | GPT-5.4 Pro | `openai-gpt-54-pro` | $30.00 | $180.00 | — | — | Anonymized |
