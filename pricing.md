@@ -353,8 +353,8 @@ Prices per edit. The edit price covers the first input image. Models with an ext
 | Ideogram V4.6 | `ideogram-v4-6-edit` | 1K: $0.28, 2K: $0.28, 4K: $0.75 | — | Anonymized |
 | Kling Image 4.0 | `kling-v4-image-edit` | 2K: $0.08, 4K: $0.12 | $0.00368 | Anonymized |
 | Krea 3 | `krea-3-edit` | 1K: $0.07, 2K: $0.10, 4K: $0.15 | $0.02499985 | Anonymized |
-| Luma Uni-1 | `luma-uni-1-edit` | $0.06 | — | Anonymized |
-| Luma Uni-1 Max | `luma-uni-1-max-edit` | $0.13 | — | Anonymized |
+| Luma Uni-1 | `luma-uni-1-edit` | $0.06 | $0.00345 | Anonymized |
+| Luma Uni-1 Max | `luma-uni-1-max-edit` | $0.13 | $0.00345 | Anonymized |
 | MAI Image 2.7 | `mai-image-2-7-edit` | 1K: $0.06, 2K: $0.18 | $0.00943 | Anonymized |
 | MAI Image 2.7 Flash | `mai-image-2-7-flash-edit` | 1K: $0.02, 2K: $0.06 | $0.00299 | Anonymized |
 | MiniMax H3 Image | `minimax-h3-image-edit` | 1K: $0.06, 2K: $0.06, 4K: $0.12 | $0.01937405 | Anonymized |
