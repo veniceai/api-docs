@@ -1515,6 +1515,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     if (modality === 'text') {
       return [
         { key: 'context', label: 'Context', sort: 'context', align: 'right', hide: 'sm', render: row => <span className="vx-num">{tokens(row.display.text && row.display.text.context)}</span> },
+        { key: 'maxout', label: 'Max output', align: 'right', hide: 'md', render: row => <span className="vx-num vx-muted">{tokens(row.display.text && row.display.text.maxOutput)}</span> },
         { key: 'blended', label: 'Blended', sort: 'price', align: 'right', hint: 'Blended = (3 × input + output) / 4, the mix Artificial Analysis uses.', render: row => <PriceCell value={row.price} strong /> },
         { key: 'caps', label: 'Capabilities', hide: 'lg', render: row => <CapIcons model={row.display} /> },
         added,
