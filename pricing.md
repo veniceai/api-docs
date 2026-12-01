@@ -102,8 +102,8 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | GPT-5.5 Pro | `openai-gpt-55-pro` | $30.00 | $180.00 | — | — | Anonymized |
 | GPT-5.6 Luna | `openai-gpt-56-luna` | $0.20 | $1.20 | $0.02 | $0.25 | Anonymized |
 | GPT-5.6 Luna Pro | `openai-gpt-56-luna-pro` | $0.20 | $1.20 | $0.02 | $0.25 | Anonymized |
-| GPT-5.6 Sol | `openai-gpt-56-sol` | $4.00 | $20.00 | $0.40 | $5.00 | Anonymized |
-| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | $4.00 | $20.00 | $0.40 | $5.00 | Anonymized |
+| GPT-5.6 Sol | `openai-gpt-56-sol` | $5.00 | $30.00 | $0.50 | $6.25 | Anonymized |
+| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | $5.00 | $30.00 | $0.50 | $6.25 | Anonymized |
 | GPT-5.6 Terra | `openai-gpt-56-terra` | $2.00 | $12.00 | $0.20 | $2.50 | Anonymized |
 | GPT-5.6 Terra Pro | `openai-gpt-56-terra-pro` | $2.00 | $12.00 | $0.20 | $2.50 | Anonymized |
 | GPT-6 Astra | `openai-gpt-6-astra` | $10.00 | $50.00 | $1.00 | $12.50 | Anonymized |
@@ -187,8 +187,8 @@ These models switch to higher rates once a request's input passes the threshold.
 | GPT-5.5 Pro | `openai-gpt-55-pro` | 272K tokens | $60.00 | $270.00 | — | — |
 | GPT-5.6 Luna | `openai-gpt-56-luna` | 272K tokens | $0.40 | $1.80 | $0.04 | $0.50 |
 | GPT-5.6 Luna Pro | `openai-gpt-56-luna-pro` | 272K tokens | $0.40 | $1.80 | $0.04 | $0.50 |
-| GPT-5.6 Sol | `openai-gpt-56-sol` | 272K tokens | $8.00 | $30.00 | $0.80 | $10.00 |
-| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | 272K tokens | $8.00 | $30.00 | $0.80 | $10.00 |
+| GPT-5.6 Sol | `openai-gpt-56-sol` | 272K tokens | $10.00 | $45.00 | $1.00 | $12.50 |
+| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | 272K tokens | $10.00 | $45.00 | $1.00 | $12.50 |
 | GPT-5.6 Terra | `openai-gpt-56-terra` | 272K tokens | $4.00 | $18.00 | $0.40 | $5.00 |
 | GPT-5.6 Terra Pro | `openai-gpt-56-terra-pro` | 272K tokens | $4.00 | $18.00 | $0.40 | $5.00 |
 | GPT-6 Astra | `openai-gpt-6-astra` | 272K tokens | $20.00 | $75.00 | $2.00 | $25.00 |
