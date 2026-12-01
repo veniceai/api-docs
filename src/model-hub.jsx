@@ -1479,8 +1479,8 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           <div className="vx-mcell-top">
             <a className="vx-mcell-name" href={modelHref(family, display.id)}>{family.name}</a>
             {showScope ? <TypeBadge family={family} /> : null}
-            <CopyButton text={display.id} iconOnly label={`Copy model ID ${display.id}`} className="vx-row-copy" />
             <StatusTags item={family} now={now} />
+            <CopyButton text={display.id} iconOnly label={`Copy model ID ${display.id}`} className="vx-row-copy" />
           </div>
           {extra > 0 ? <div className="vx-mcell-sub"><span className="vx-mcell-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span></div> : null}
           {text ? <div className="vx-mcell-prices"><TextPrices model={display} /></div> : null}
