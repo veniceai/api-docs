@@ -71,16 +71,14 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Gemini 3.6 Flash | `gemini-3-6-flash` | $0.9375 | $4.6875 | $0.09375 | — | Anonymized |
 | Gemini 3.7 Flash | `gemini-3-7-flash` | $0.9375 | $4.6875 | $0.09375 | — | Anonymized |
 | Gemini 3.8 Flash | `gemini-3-8-flash` | $0.9375 | $4.6875 | $0.09375 | — | Anonymized |
-| Gemini 4 Argon | `gemini-4-argon` | $2.50 | $12.50 | $0.125 | — | Anonymized |
-| Gemini 4 Carbon | `gemini-4-carbon` | $2.50 | $12.50 | $0.125 | — | Anonymized |
+| Gemini 4 Argon | `gemini-4-argon` | $5.00 | $25.00 | $0.25 | — | Anonymized |
+| Gemini 4 Carbon | `gemini-4-carbon` | $5.00 | $25.00 | $0.25 | — | Anonymized |
 | Gemini 4 Hydrogen | `gemini-4-hydrogen` | $1.875 | $9.375 | $0.09375 | — | Anonymized |
 | Gemini 4 Neon | `gemini-4-neon` | $3.75 | $18.75 | $0.1875 | — | Anonymized |
 | Gemma 4 26B A4B Uncensored | `e2ee-gemma-4-26b-a4b-uncensored-p` | $0.19 | $0.88 | — | — | E2EE |
-| Gemma 4 Uncensored (Retiring) | `gemma-4-uncensored` | $0.1625 | $0.50 | — | — | Private |
 | GLM 4.6 | `zai-org-glm-4.6` | $0.43 | $1.75 | $0.08 | — | Private |
 | GLM 4.7 | `zai-org-glm-4.7` | $0.40 | $1.75 | $0.08 | — | Private |
 | GLM 4.7 Flash Heretic | `olafangensan-glm-4.7-flash-heretic` | $0.07 | $0.40 | $0.035 | — | Private |
-| GLM 5 (Retiring) | `zai-org-glm-5` | $1.00 | $3.20 | $0.20 | — | Private |
 | GLM 5 Turbo | `z-ai-glm-5-turbo` | $1.20 | $4.00 | $0.24 | — | Anonymized |
 | GLM 5.1 (Retiring) | `zai-org-glm-5-1` | $1.33 | $4.18 | $0.247 | — | Private |
 | GLM 5.2 | `zai-org-glm-5-2` | $1.40 | $4.40 | $0.26 | — | Private |
@@ -129,7 +127,6 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Hy4 Preview (Retiring) | `hy4-preview` | $1.0425 | $3.12625 | $0.0525 | — | Private |
 | Inkling 2 Mini | `inkling-2-mini` | $0.12 | $0.50 | $0.024 | — | Private |
 | Kimi K2.6 | `kimi-k2-6` | $0.75 | $3.50 | $0.16 | — | Private |
-| Kimi K2.7 Code (Retiring) | `kimi-k2-7-code` | $0.75 | $3.50 | $0.16 | — | Private |
 | Kimi K3 | `kimi-k3` | $3.75 | $18.75 | $0.375 | — | Private |
 | Kimi K3 Fast | `kimi-k3-fast-api` | $4.50 | $22.50 | $0.45 | — | Private |
 | Kimi K3.1 Pro | `e2ee-kimi-k3-1-pro-p` | $2.50 | $12.50 | $0.25 | — | E2EE |
@@ -561,13 +558,13 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | MiniMax H3 Hyper | `minimax-h3-hyper-text-to-video` | Text to video | $0.0305 | Anonymized |
 | MiniMax H3 Hyper | `minimax-h3-hyper-image-to-video` | Image to video | $0.0342 | Anonymized |
 | MiniMax H3 Hyper R2V | `minimax-h3-hyper-reference-to-video` | Reference to video | $0.0593 | Anonymized |
-| MiniMax H3 Max | `minimax-h3-max-text-to-video` | Text to video | $0.045 to $0.144 | Private |
-| MiniMax H3 Max | `minimax-h3-max-image-to-video` | Image to video | $0.045 to $0.144 | Private |
-| MiniMax H3 Max Multi-Angle | `minimax-h3-max-multi-angle` | Multi-angle | $0.045 to $0.144 | Private |
+| MiniMax H3 Max | `minimax-h3-max-text-to-video` | Text to video | $0.06 to $0.192 | Private |
+| MiniMax H3 Max | `minimax-h3-max-image-to-video` | Image to video | $0.06 to $0.192 | Private |
+| MiniMax H3 Max Multi-Angle | `minimax-h3-max-multi-angle` | Multi-angle | $0.06 to $0.192 | Private |
 | MiniMax H3 Max R2V | `minimax-h3-max-reference-to-video` | Reference to video | $0.06 to $0.192 | Private |
 | MiniMax H3 Max Recast | `minimax-h3-max-recast` | Video edit | Priced by source | Private |
-| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-text-to-video` | Text to video | $0.0225 to $0.072 | Private |
-| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-image-to-video` | Image to video | $0.0225 to $0.072 | Private |
+| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-text-to-video` | Text to video | $0.03 to $0.096 | Private |
+| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-image-to-video` | Image to video | $0.03 to $0.096 | Private |
 | MiniMax H3 R2V | `minimax-h3-reference-to-video` | Reference to video | $0.10 to $0.1627 | Anonymized |
 | MiniMax H3 R2V Enhanced | `minimax-h3-enhanced-reference-to-video` | Reference to video | $0.10 to $0.1627 | Anonymized |
 | Ovi | `ovi-image-to-video` | Image to video | $0.044 | Private |
