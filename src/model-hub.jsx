@@ -222,6 +222,13 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     const d = new Date(ts * 1000);
     return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
   };
+  // Within the current year the year goes unsaid.
+  const fmtAdded = (ts, now) => {
+    if (!ts) return '—';
+    const d = new Date(ts * 1000);
+    if (!now || new Date(now).getUTCFullYear() !== d.getUTCFullYear()) return fmtDate(ts);
+    return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+  };
   const fmtMs = ms => {
     if (ms == null || !Number.isFinite(ms)) return '—';
     if (ms < 1000) return `${Math.round(ms)} ms`;
@@ -1473,9 +1480,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
 
   // `hide` drops a column below a breakpoint (lg 1280px, md 1024px, sm 700px);
   // the model cell repeats the key spec and privacy tier on small screens.
-  const explorerColumns = (modality, task, filters, catalog) => {
+  const explorerColumns = (modality, task, filters, catalog, now) => {
     const privacy = { key: 'privacy', label: 'Privacy', hide: 'sm', render: row => <PrivacyStack tiers={row.family.privacy} /> };
-    const added = { key: 'added', label: 'Added', sort: 'newest', align: 'right', hide: 'lg', render: row => <span className="vx-muted vx-nowrap">{shortDate(row.family.updated || row.family.created)}</span> };
+    const added = { key: 'added', label: 'Added', sort: 'newest', align: 'right', hide: 'lg', render: row => <span className="vx-muted vx-nowrap">{fmtAdded(addedAt(row.family), now)}</span> };
     if (modality === 'text') {
       return [
         { key: 'context', label: 'Context', sort: 'context', align: 'right', hide: 'sm', render: row => <span className="vx-num">{tokens(row.display.text && row.display.text.context)}</span> },
@@ -1902,7 +1909,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     const modelCount = rows.reduce((n, row) => n + row.family.variants.length, 0);
     const page = rows.slice(0, limit);
     const remaining = rows.length - page.length;
-    const columns = catalog ? explorerColumns(modality, task, filters, catalog) : [];
+    const columns = catalog ? explorerColumns(modality, task, filters, catalog, now) : [];
     const canGrid = modality === 'image' || modality === 'video';
     // A gallery link opened with text or audio in scope falls back to the list.
     const shownView = view === 'grid' && !canGrid ? 'list' : view;
