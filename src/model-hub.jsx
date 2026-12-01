@@ -560,10 +560,17 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     return <img className="vx-logo" src={provider.logo} width={size} height={size} alt="" title={tip} aria-hidden="true" loading="lazy" decoding="async" />;
   };
 
+  // A chip with the tier's icon, filled by how private the tier is
+  // (model-hub.css), so privacy never reads as a status tag.
   const PrivacyBadge = ({ tier }) => {
     const meta = PRIVACY[tier];
     if (!meta) return null;
-    return <span className={cls('vx-badge', `vx-privacy-${tier}`)} title={meta.desc}>{meta.label}</span>;
+    return (
+      <span className={cls('vx-badge', 'vx-priv', `vx-priv-${tier}`)} title={meta.desc}>
+        <Icon name={meta.icon} size={11} />
+        {meta.label}
+      </span>
+    );
   };
 
   const PrivacyStack = ({ tiers }) => (
