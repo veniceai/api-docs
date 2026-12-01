@@ -36,6 +36,7 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Aion 3.0 Mini | `aion-labs-aion-3-0-mini` | $0.875 | $1.75 | $0.225 | — | Anonymized |
 | Aion 3.5 | `aion-labs-aion-3-5` | $3.75 | $7.50 | $0.9375 | — | Anonymized |
 | Aion 3.5 Mini | `aion-labs-aion-3-5-mini` | $0.875 | $1.75 | $0.225 | — | Anonymized |
+| Amazon Ergo 1.0 | `amazon-ergo-1-0` | $1.00 | $3.00 | $0.03 | — | Anonymized |
 | Claude Fable 5 | `claude-fable-5` | $10.00 | $50.00 | $1.00 | $12.50 | Anonymized |
 | Claude Fable 5.1 | `claude-fable-5-1` | $10.00 | $50.00 | $0.25 | $12.50 | Anonymized |
 | Claude Fable 5.2 | `claude-fable-5-2` | $8.00 | $40.00 | $0.20 | $10.00 | Anonymized |
