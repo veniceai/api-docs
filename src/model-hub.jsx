@@ -1174,6 +1174,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       </FilterGroup>
     );
     const [showAll, setShowAll] = useState(false);
+    // In the drawer the tabs above the results already pick the modality, so
+    // its group starts closed and Privacy leads.
+    const [inDrawer] = useState(() => typeof window !== 'undefined' && Boolean(window.matchMedia) && window.matchMedia(`(max-width: ${DRAWER_MAX_WIDTH}px)`).matches);
     const providerName = slug => (providers[slug] && providers[slug].name) || slug;
     const providerList = Object.entries(providerCounts).sort((a, b) => b[1] - a[1] || providerName(a[0]).localeCompare(providerName(b[0])));
     // The short list is the top ten that would leave results, plus any checked
@@ -1190,7 +1193,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             <button type="button" className="vx-icon-btn vx-rail-close" onClick={onClose} aria-label="Close filters"><Icon name="x" size={18} /></button>
           </div>
 
-          <FilterGroup title="Modality" icon="layers" role="radiogroup">
+          <FilterGroup title="Modality" icon="layers" role="radiogroup" defaultOpen={!inDrawer}>
             <ScopeOption checked={!scope} onChange={() => onScope(null)} label="All" count={Object.values(scopeCounts).reduce((n, c) => n + c, 0)} />
             {SCOPES.filter(s => scopeCounts[s.key]).map(s => (
               <ScopeOption key={s.key} scope={s.key} checked={scope === s.key} onChange={() => onScope(s.key)} label={s.label} count={scopeCounts[s.key]} />
