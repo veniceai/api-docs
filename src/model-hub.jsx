@@ -1517,6 +1517,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         { key: 'context', label: 'Context', sort: 'context', align: 'right', hide: 'sm', render: row => <span className="vx-num">{tokens(row.display.text && row.display.text.context)}</span> },
         { key: 'blended', label: 'Blended', sort: 'price', align: 'right', hint: 'Blended = (3 × input + output) / 4, the mix Artificial Analysis uses.', render: row => <PriceCell value={row.price} strong /> },
         { key: 'caps', label: 'Capabilities', hide: 'lg', render: row => <CapIcons model={row.display} /> },
+        added,
         privacy
       ];
     }
@@ -1526,6 +1527,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         { key: 'price', label: filters.res ? `Price at ${filters.res}` : 'Price', sort: 'price', align: 'right', render: row => <OfferPrice offer={row.offer} strong /> },
         { key: 'res', label: 'Max output', align: 'right', hide: 'sm', render: row => <span className="vx-num">{imageMaxRes(row.display) || '—'}</span> },
         { key: 'ar', label: 'Aspect ratios', align: 'right', hide: 'lg', render: row => <span className="vx-num">{((row.display.image && row.display.image.aspectRatios) || []).filter(a => a !== 'auto').length || '—'}</span> },
+        added,
         privacy
       ];
     }
@@ -1543,6 +1545,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           const a = row.display.video && row.display.video.audio;
           return <span className={a === 'native' || a === 'optional' ? undefined : 'vx-muted'}>{a === 'native' ? 'Native' : a === 'optional' ? 'Optional' : 'None'}</span>;
         } },
+        added,
         privacy
       ].filter(Boolean);
     }
@@ -1551,6 +1554,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         return [
           { key: 'hour', label: 'Per audio hour', sort: 'price', align: 'right', render: row => <PriceCell value={row.display.pricing && row.display.pricing.perHour} strong /> },
           { key: 'k', label: 'Per 1K minutes', align: 'right', hide: 'sm', render: row => <PriceCell value={row.display.pricing && row.display.pricing.perMinute != null ? row.display.pricing.perMinute * 1000 : null} /> },
+          added,
           privacy
         ];
       }
@@ -1560,6 +1564,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           { key: 'price', label: 'Price', sort: 'price', align: 'right', render: row => <OfferPrice offer={row.offer} strong /> },
           { key: 'len', label: 'Max length', align: 'right', hide: 'sm', render: row => <span className="vx-num">{row.display.audio && row.display.audio.maxDuration ? `${Math.round(row.display.audio.maxDuration / 60 * 10) / 10} min` : '—'}</span> },
           { key: 'lyrics', label: 'Lyrics', hide: 'lg', render: row => (row.display.audio && row.display.audio.lyrics ? 'Yes' : <span className="vx-muted">No</span>) },
+          added,
           privacy
         ];
       }
@@ -1567,6 +1572,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         { key: 'chars', label: 'Per 1M chars', sort: 'price', align: 'right', render: row => <PriceCell value={row.price} strong /> },
         { key: 'min', label: 'Per minute', align: 'right', hide: 'sm', hint: 'At about 825 characters per minute of speech.', render: row => <PriceCell value={row.display.pricing && row.display.pricing.perMinute} /> },
         { key: 'voices', label: 'Voices', align: 'right', hide: 'md', render: row => <span className="vx-num">{(row.display.audio && row.display.audio.voiceCount) || '—'}</span> },
+        added,
         privacy
       ];
     }
@@ -1575,6 +1581,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         { key: 'dims', label: 'Dimensions', align: 'right', hide: 'sm', render: row => <span className="vx-num">{(row.display.embedding && row.display.embedding.dimensions) ? row.display.embedding.dimensions.toLocaleString('en-US') : '—'}</span> },
         { key: 'max', label: 'Max input', align: 'right', hide: 'md', render: row => <span className="vx-num">{tokens(row.display.embedding && row.display.embedding.maxInputTokens)}</span> },
         { key: 'price', label: 'Per 1M tokens', sort: 'price', align: 'right', render: row => <PriceCell value={row.price} strong /> },
+        added,
         privacy
       ];
     }
