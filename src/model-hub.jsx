@@ -997,9 +997,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     tts: 'Text-to-Speech Models', stt: 'Speech-to-Text Models', music: 'Music & Sound Effects Models', decision: 'Decision Models'
   };
   const UNIT_NOTES = { text: 'prices per 1M tokens' };
-  // A list row gives a text model's prices with no column headers, so the
-  // summary names their order.
-  const LIST_UNIT_NOTES = { all: 'text prices per 1M tokens: input / output / cached input', text: 'prices per 1M tokens: input / output / cached input' };
+  // The all-models list mixes units, so its summary says which prices are per
+  // 1M tokens.
+  const LIST_UNIT_NOTES = { ...UNIT_NOTES, all: 'text prices per 1M tokens' };
   // The setting the filters price image and video at, for the count line.
   const settingNote = (modality, f) => {
     if (modality === 'image' && f.res) return `prices at ${f.res}`;
@@ -1451,7 +1451,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
 
   // Each price is a unit that wraps whole, with no separator that a narrow row
   // could strand at the start of a line.
-  const TextPrices = ({ model }) => {
+  const TextPrices = ({ model, unit }) => {
     const p = model.pricing || {};
     if (p.input == null && p.output == null) return null;
     const parts = [['Input', p.input], ['Output', p.output], ['Cached', p.cacheRead]];
@@ -1463,6 +1463,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             <span className="vx-price-value">{usd(value)}</span>
           </span>
         ))}
+        {unit ? <span className="vx-price-unit">{unit}</span> : null}
       </span>
     );
   };
@@ -1687,7 +1688,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
   const rowPrice = row => {
     const { display, offer } = row;
     const p = display.pricing || {};
-    if (display.task === 'chat') return p.input != null ? <span title={TEXT_PRICES_HINT}>{textPrices(p).map(usd).join(' / ')}<span className="vx-muted"> per 1M</span></span> : null;
+    if (display.task === 'chat') return p.input != null ? <TextPrices model={display} unit="per 1M" /> : null;
     if (display.modality === 'video' && offer.status !== 'quoted') return <span className="vx-muted">By source</span>;
     return offer.value != null ? <OfferPrice offer={offer} /> : null;
   };
