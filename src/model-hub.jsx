@@ -1464,7 +1464,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             <StatusTags item={family} now={now} />
           </div>
           {extra > 0 ? <div className="vx-mcell-sub"><span className="vx-mcell-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span></div> : null}
-          <div className="vx-mcell-mobile">{[keySpec(display), privacySummary(family.privacy)].filter(Boolean).join(' · ')}</div>
+          <div className="vx-mcell-mobile">{keySpec(display)}</div>
         </div>
       </div>
     );
@@ -1478,10 +1478,11 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     </span>
   );
 
-  // `hide` drops a column below a breakpoint (lg 1280px, md 1024px, sm 700px);
-  // the model cell repeats the key spec and privacy tier on small screens.
+  // `hide` drops a column below a breakpoint (lg 1280px, md 1024px, sm 700px),
+  // and the model cell repeats the key spec on small screens. Privacy is never
+  // hidden and always last: it is what a caller checks before sending a prompt.
   const explorerColumns = (modality, task, filters, catalog, now) => {
-    const privacy = { key: 'privacy', label: 'Privacy', hide: 'sm', render: row => <PrivacyStack tiers={row.family.privacy} /> };
+    const privacy = { key: 'privacy', label: 'Privacy', align: 'right', render: row => <PrivacyStack tiers={row.family.privacy} /> };
     const added = { key: 'added', label: 'Added', sort: 'newest', align: 'right', hide: 'lg', render: row => <span className="vx-muted vx-nowrap">{fmtAdded(addedAt(row.family), now)}</span> };
     if (modality === 'text') {
       return [
@@ -1556,7 +1557,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       { key: 'type', label: 'Type', hide: 'sm', render: row => <span className="vx-nowrap">{TASK_LABELS[row.display.task] || row.family.modality}</span> },
       { key: 'price', label: 'Price', align: 'right', hint: 'Blended per 1M tokens for text; per image, second, character or minute elsewhere.', render: row => <OfferPrice offer={row.offer} strong /> },
       { key: 'spec', label: 'Key spec', hide: 'md', render: row => <span className="vx-muted vx-nowrap">{keySpec(row.display)}</span> },
-      privacy, added
+      added, privacy
     ];
   };
 
