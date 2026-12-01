@@ -237,13 +237,14 @@ function renderTextTable(models) {
       formatPrice(pricing.input?.usd),
       formatPrice(pricing.output?.usd),
       formatContext(model),
+      formatTokenCount(model.model_spec?.maxCompletionTokens),
       formatAddedDate(model),
       getPrivacyLabel(model),
       tableCell(getCapabilityLabels(model))
     ]);
   });
   return markdownTable(
-    ['Model', 'ID', 'Input', 'Output', 'Context', 'Added', 'Privacy', 'Capabilities'],
+    ['Model', 'ID', 'Input', 'Output', 'Context', 'Max output', 'Added', 'Privacy', 'Capabilities'],
     rows
   );
 }
