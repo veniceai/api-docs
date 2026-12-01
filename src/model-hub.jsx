@@ -1492,7 +1492,6 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           </div>
           {extra > 0 ? <div className="vx-mcell-sub"><span className="vx-mcell-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span></div> : null}
           {text ? <div className="vx-mcell-prices"><TextPrices model={display} /></div> : null}
-          <div className="vx-mcell-mobile">{keySpec(display)}</div>
         </div>
       </div>
     );
@@ -1506,9 +1505,10 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     </span>
   );
 
-  // `hide` drops a column below a breakpoint (lg 1280px, md 1024px, sm 700px),
-  // and the model cell repeats the key spec on small screens. Privacy is never
-  // hidden and always last: it is what a caller checks before sending a prompt.
+  // `hide` drops a column below a breakpoint (lg 1280px, md 1024px, sm 700px).
+  // Below sm the table turns into a card per row with every column back, each
+  // under its label. Privacy is never hidden and always last: it is what a
+  // caller checks before sending a prompt.
   const explorerColumns = (modality, task, filters, catalog, now) => {
     const privacy = { key: 'privacy', label: 'Privacy', align: 'right', render: row => <PrivacyStack tiers={row.family.privacy} /> };
     const added = { key: 'added', label: 'Added', sort: 'newest', align: 'right', hide: 'lg', render: row => <span className="vx-muted vx-nowrap">{fmtAdded(addedAt(row.family), now)}</span> };
@@ -1604,18 +1604,21 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     </>
   );
 
+  // Below sm each row is a card (model-hub.css). Changing a table's display
+  // drops the roles it implies, so they are given explicitly, and each cell
+  // carries its column's label for the card to show.
   const ExplorerTable = ({ rows, columns, sort, setSort, providers, now, showScope }) => (
     <div className="vx-table-wrap">
-      <table className="vx-table">
-        <thead>
-          <tr>
-            <th className="vx-th-model" aria-sort={sort === 'name' ? 'ascending' : undefined}>
+      <table className="vx-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" className="vx-th-model" aria-sort={sort === 'name' ? 'ascending' : undefined}>
               <button type="button" className={cls('vx-th-btn', sort === 'name' && 'is-sorted')} onClick={() => setSort('name')}>
                 Model<Icon name="chevronDown" size={12} className="vx-sort-icon is-up" />
               </button>
             </th>
             {columns.map(col => (
-              <th key={col.key} className={cls(col.align && `vx-al-${col.align}`, hideCls(col))} title={col.hint}
+              <th key={col.key} role="columnheader" className={cls(col.align && `vx-al-${col.align}`, hideCls(col), `vx-col-${col.key}`)} title={col.hint}
                 aria-sort={col.sort && sort === col.sort ? SORTS[col.sort].dir : undefined}>
                 {col.sort ? (
                   <button type="button" className={cls('vx-th-btn', sort === col.sort && 'is-sorted')} onClick={() => setSort(col.sort)}>
@@ -1627,11 +1630,13 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map(row => (
-            <tr key={row.family.slug}>
-              <td className="vx-td-model"><ModelCell row={row} providers={providers} now={now} showScope={showScope} /></td>
-              {columns.map(col => <td key={col.key} className={cls(col.align && `vx-al-${col.align}`, hideCls(col))}>{col.render(row)}</td>)}
+            <tr key={row.family.slug} role="row">
+              <td role="cell" className="vx-td-model"><ModelCell row={row} providers={providers} now={now} showScope={showScope} /></td>
+              {columns.map(col => (
+                <td key={col.key} role="cell" data-label={col.label} className={cls(col.align && `vx-al-${col.align}`, hideCls(col), `vx-col-${col.key}`)}>{col.render(row)}</td>
+              ))}
             </tr>
           ))}
         </tbody>
