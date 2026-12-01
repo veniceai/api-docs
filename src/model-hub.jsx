@@ -222,6 +222,13 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     const d = new Date(ts * 1000);
     return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
   };
+  // Within the current year the year goes unsaid.
+  const fmtAdded = (ts, now) => {
+    if (!ts) return '—';
+    const d = new Date(ts * 1000);
+    if (!now || new Date(now).getUTCFullYear() !== d.getUTCFullYear()) return fmtDate(ts);
+    return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+  };
   const fmtMs = ms => {
     if (ms == null || !Number.isFinite(ms)) return '—';
     if (ms < 1000) return `${Math.round(ms)} ms`;
@@ -560,10 +567,17 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     return <img className="vx-logo" src={provider.logo} width={size} height={size} alt="" title={tip} aria-hidden="true" loading="lazy" decoding="async" />;
   };
 
+  // A chip with the tier's icon, filled by how private the tier is
+  // (model-hub.css), so privacy never reads as a status tag.
   const PrivacyBadge = ({ tier }) => {
     const meta = PRIVACY[tier];
     if (!meta) return null;
-    return <span className={cls('vx-badge', `vx-privacy-${tier}`)} title={meta.desc}>{meta.label}</span>;
+    return (
+      <span className={cls('vx-badge', 'vx-priv', `vx-priv-${tier}`)} title={meta.desc}>
+        <Icon name={meta.icon} size={11} />
+        {meta.label}
+      </span>
+    );
   };
 
   const PrivacyStack = ({ tiers }) => (
@@ -587,9 +601,14 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     return scope ? <span className={`vx-type vx-type-${scope.key}`} role="img" aria-label={scope.label} data-tip-label={scope.label} title={SCOPE_BLURBS[scope.key]} /> : null;
   };
 
+  // A family's `created` is its first variant's launch and `updated` its
+  // newest. New and Added follow the newest, so a family that gains variants
+  // reads as new again.
+  const addedAt = item => item.updated || item.created;
+
   const StatusTags = ({ item, now }) => (
     <>
-      {isNew(item.created, now) ? <Tag tone="new" title="Added in the last 30 days.">New</Tag> : null}
+      {isNew(addedAt(item), now) ? <Tag tone="new" title="Added in the last 30 days.">New</Tag> : null}
       {item.beta ? <Tag tone="beta" title="Experimental. May change or be removed without notice.">Beta</Tag> : null}
       {item.deprecated || item.deprecation ? <Tag tone="deprecated" title="Scheduled for removal. See Deprecations.">Deprecated</Tag> : null}
     </>
@@ -978,9 +997,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     tts: 'Text-to-Speech Models', stt: 'Speech-to-Text Models', music: 'Music & Sound Effects Models', decision: 'Decision Models'
   };
   const UNIT_NOTES = { text: 'prices per 1M tokens' };
-  // A list row gives a text model's prices with no column headers, so the
-  // summary names their order.
-  const LIST_UNIT_NOTES = { all: 'text prices per 1M tokens: input / output / cached input', text: 'prices per 1M tokens: input / output / cached input' };
+  // The all-models list mixes units, so its summary says which prices are per
+  // 1M tokens.
+  const LIST_UNIT_NOTES = { ...UNIT_NOTES, all: 'text prices per 1M tokens' };
   // The setting the filters price image and video at, for the count line.
   const settingNote = (modality, f) => {
     if (modality === 'image' && f.res) return `prices at ${f.res}`;
@@ -1137,7 +1156,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
 
   // The filter column; below 1024px it opens as a drawer from the toolbar.
   const DRAWER_MAX_WIDTH = 1024;
-  const FilterRail = ({ modality, task, scope, scopeCounts, onScope, statuses, filters, setFilters, facetCount, providerCounts, providers, onClear, open, onClose }) => {
+  const FilterRail = ({ modality, task, scope, scopeCounts, onScope, statuses, filters, setFilters, facetCount, providerCounts, providers, onClear, open, onClose, resultCount }) => {
     const toggleIn = (key, value) => setFilters(prev => ({ ...prev, [key]: prev[key].includes(value) ? prev[key].filter(v => v !== value) : [...prev[key], value] }));
     // An option nothing in scope matches is disabled unless already checked.
     // A checked status stays, so it can be unchecked.
@@ -1155,6 +1174,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       </FilterGroup>
     );
     const [showAll, setShowAll] = useState(false);
+    // In the drawer the tabs above the results already pick the modality, so
+    // its group starts closed and Privacy leads.
+    const [inDrawer] = useState(() => typeof window !== 'undefined' && Boolean(window.matchMedia) && window.matchMedia(`(max-width: ${DRAWER_MAX_WIDTH}px)`).matches);
     const providerName = slug => (providers[slug] && providers[slug].name) || slug;
     const providerList = Object.entries(providerCounts).sort((a, b) => b[1] - a[1] || providerName(a[0]).localeCompare(providerName(b[0])));
     // The short list is the top ten that would leave results, plus any checked
@@ -1168,10 +1190,10 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           <div className="vx-rail-head">
             <span>Filters</span>
             {count ? <button type="button" className="vx-link-btn" onClick={onClear}>Clear all ({count})</button> : null}
-            <button type="button" className="vx-btn vx-btn-sm vx-rail-done" onClick={onClose}>Done</button>
+            <button type="button" className="vx-icon-btn vx-rail-close" onClick={onClose} aria-label="Close filters"><Icon name="x" size={18} /></button>
           </div>
 
-          <FilterGroup title="Modality" icon="layers" role="radiogroup">
+          <FilterGroup title="Modality" icon="layers" role="radiogroup" defaultOpen={!inDrawer}>
             <ScopeOption checked={!scope} onChange={() => onScope(null)} label="All" count={Object.values(scopeCounts).reduce((n, c) => n + c, 0)} />
             {SCOPES.filter(s => scopeCounts[s.key]).map(s => (
               <ScopeOption key={s.key} scope={s.key} checked={scope === s.key} onChange={() => onScope(s.key)} label={s.label} count={scopeCounts[s.key]} />
@@ -1219,13 +1241,13 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             </>
           ) : null}
 
-          {hasStatus('beta') || hasStatus('deprecated') || filters.flags.includes('new') ? (
-            <FilterGroup title="Status" icon="clock">
-              {option('flags', 'new', 'New', 'Added in the last 30 days.')}
-              {hasStatus('beta') ? option('flags', 'beta', 'Beta', 'Experimental. May change or be removed without notice.') : null}
-              {hasStatus('deprecated') ? option('flags', 'deprecated', 'Deprecated', 'Scheduled for removal. See Deprecations.') : null}
-            </FilterGroup>
-          ) : null}
+          {/* New is always offered, since what is new changes with the date;
+              Beta and Deprecated only where the modality has any. */}
+          <FilterGroup title="Status" icon="clock">
+            {option('flags', 'new', 'New', 'Added in the last 30 days.')}
+            {hasStatus('beta') ? option('flags', 'beta', 'Beta', 'Experimental. May change or be removed without notice.') : null}
+            {hasStatus('deprecated') ? option('flags', 'deprecated', 'Deprecated', 'Scheduled for removal. See Deprecations.') : null}
+          </FilterGroup>
 
           <FilterGroup title="Attributes" icon="sliders">
             {option('flags', 'open', 'Open weights')}
@@ -1242,6 +1264,11 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
               <button type="button" className="vx-link-btn vx-more" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show fewer' : `Show all ${providerList.length}`}</button>
             ) : null}
           </FilterGroup>
+        </div>
+        {/* The drawer's way out, at the bottom where a thumb is, naming what
+            closing it shows. */}
+        <div className="vx-rail-foot">
+          <button type="button" className="vx-btn vx-rail-done" onClick={onClose}>{resultCount === 0 ? 'No models match' : `Show ${plural(resultCount, 'model')}`}</button>
         </div>
       </aside>
     );
@@ -1428,12 +1455,31 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
   );
 
   const modelHref = (family, id) => `/models/${family.slug}${id !== family.primary ? `?v=${encodeURIComponent(id)}` : ''}`;
-  const privacySummary = tiers => privacyTiers(tiers).map(tier => (PRIVACY[tier] ? PRIVACY[tier].label : tier)).join(', ');
+
+  // Each price is a unit that wraps whole, with no separator that a narrow row
+  // could strand at the start of a line.
+  const TextPrices = ({ model, unit }) => {
+    const p = model.pricing || {};
+    if (p.input == null && p.output == null) return null;
+    const parts = [['Input', p.input], ['Output', p.output], ['Cached', p.cacheRead]];
+    return (
+      <span className="vx-textprices" title={TEXT_PRICES_HINT}>
+        {parts.filter(([, value]) => value != null).map(([label, value]) => (
+          <span key={label} className="vx-textprice">
+            <span className="vx-price-label">{label}</span>
+            <span className="vx-price-value">{usd(value)}</span>
+          </span>
+        ))}
+        {unit ? <span className="vx-price-unit">{unit}</span> : null}
+      </span>
+    );
+  };
 
   const ModelCell = ({ row, providers, now, showScope }) => {
     const { family, display } = row;
     const provider = providers[family.provider];
     const extra = family.variants.length - 1;
+    const text = display.modality === 'text';
     return (
       <div className="vx-mcell">
         <ProviderLogo provider={provider} size={28} />
@@ -1441,11 +1487,11 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           <div className="vx-mcell-top">
             <a className="vx-mcell-name" href={modelHref(family, display.id)}>{family.name}</a>
             {showScope ? <TypeBadge family={family} /> : null}
-            <CopyButton text={display.id} iconOnly label={`Copy model ID ${display.id}`} className="vx-row-copy" />
             <StatusTags item={family} now={now} />
+            <CopyButton text={display.id} iconOnly label={`Copy model ID ${display.id}`} className="vx-row-copy" />
           </div>
           {extra > 0 ? <div className="vx-mcell-sub"><span className="vx-mcell-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span></div> : null}
-          <div className="vx-mcell-mobile">{[keySpec(display), privacySummary(family.privacy)].filter(Boolean).join(' · ')}</div>
+          {text ? <div className="vx-mcell-prices"><TextPrices model={display} /></div> : null}
         </div>
       </div>
     );
@@ -1459,19 +1505,20 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     </span>
   );
 
-  // `hide` drops a column below a breakpoint (lg 1280px, md 1024px, sm 700px);
-  // the model cell repeats the key spec and privacy tier on small screens.
-  const explorerColumns = (modality, task, filters, catalog) => {
-    const privacy = { key: 'privacy', label: 'Privacy', hide: 'sm', render: row => <PrivacyStack tiers={row.family.privacy} /> };
-    const added = { key: 'added', label: 'Added', sort: 'newest', align: 'right', hide: 'lg', render: row => <span className="vx-muted vx-nowrap">{shortDate(row.family.updated || row.family.created)}</span> };
+  // `hide` drops a column below a breakpoint (lg 1280px, md 1024px, sm 700px).
+  // Below sm the table turns into a card per row with every column back, each
+  // under its label. Privacy is never hidden and always last: it is what a
+  // caller checks before sending a prompt.
+  const explorerColumns = (modality, task, filters, catalog, now) => {
+    const privacy = { key: 'privacy', label: 'Privacy', align: 'right', render: row => <PrivacyStack tiers={row.family.privacy} /> };
+    const added = { key: 'added', label: 'Added', sort: 'newest', align: 'right', hide: 'lg', render: row => <span className="vx-muted vx-nowrap">{fmtAdded(addedAt(row.family), now)}</span> };
     if (modality === 'text') {
       return [
         { key: 'context', label: 'Context', sort: 'context', align: 'right', hide: 'sm', render: row => <span className="vx-num">{tokens(row.display.text && row.display.text.context)}</span> },
-        { key: 'input', label: 'Input', sort: 'input', align: 'right', hide: 'md', render: row => <PriceCell value={row.display.pricing && row.display.pricing.input} /> },
-        { key: 'output', label: 'Output', sort: 'output', align: 'right', hide: 'md', render: row => <PriceCell value={row.display.pricing && row.display.pricing.output} /> },
-        { key: 'cache', label: 'Cached', align: 'right', hide: 'md', hint: 'Cached input (prompt cache read)', render: row => <PriceCell value={row.display.pricing && row.display.pricing.cacheRead} /> },
+        { key: 'maxout', label: 'Max output', align: 'right', hide: 'md', render: row => <span className="vx-num vx-muted">{tokens(row.display.text && row.display.text.maxOutput)}</span> },
         { key: 'blended', label: 'Blended', sort: 'price', align: 'right', hint: 'Blended = (3 × input + output) / 4, the mix Artificial Analysis uses.', render: row => <PriceCell value={row.price} strong /> },
         { key: 'caps', label: 'Capabilities', hide: 'lg', render: row => <CapIcons model={row.display} /> },
+        added,
         privacy
       ];
     }
@@ -1481,6 +1528,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         { key: 'price', label: filters.res ? `Price at ${filters.res}` : 'Price', sort: 'price', align: 'right', render: row => <OfferPrice offer={row.offer} strong /> },
         { key: 'res', label: 'Max output', align: 'right', hide: 'sm', render: row => <span className="vx-num">{imageMaxRes(row.display) || '—'}</span> },
         { key: 'ar', label: 'Aspect ratios', align: 'right', hide: 'lg', render: row => <span className="vx-num">{((row.display.image && row.display.image.aspectRatios) || []).filter(a => a !== 'auto').length || '—'}</span> },
+        added,
         privacy
       ];
     }
@@ -1498,6 +1546,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           const a = row.display.video && row.display.video.audio;
           return <span className={a === 'native' || a === 'optional' ? undefined : 'vx-muted'}>{a === 'native' ? 'Native' : a === 'optional' ? 'Optional' : 'None'}</span>;
         } },
+        added,
         privacy
       ].filter(Boolean);
     }
@@ -1506,6 +1555,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         return [
           { key: 'hour', label: 'Per audio hour', sort: 'price', align: 'right', render: row => <PriceCell value={row.display.pricing && row.display.pricing.perHour} strong /> },
           { key: 'k', label: 'Per 1K minutes', align: 'right', hide: 'sm', render: row => <PriceCell value={row.display.pricing && row.display.pricing.perMinute != null ? row.display.pricing.perMinute * 1000 : null} /> },
+          added,
           privacy
         ];
       }
@@ -1515,6 +1565,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           { key: 'price', label: 'Price', sort: 'price', align: 'right', render: row => <OfferPrice offer={row.offer} strong /> },
           { key: 'len', label: 'Max length', align: 'right', hide: 'sm', render: row => <span className="vx-num">{row.display.audio && row.display.audio.maxDuration ? `${Math.round(row.display.audio.maxDuration / 60 * 10) / 10} min` : '—'}</span> },
           { key: 'lyrics', label: 'Lyrics', hide: 'lg', render: row => (row.display.audio && row.display.audio.lyrics ? 'Yes' : <span className="vx-muted">No</span>) },
+          added,
           privacy
         ];
       }
@@ -1522,6 +1573,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         { key: 'chars', label: 'Per 1M chars', sort: 'price', align: 'right', render: row => <PriceCell value={row.price} strong /> },
         { key: 'min', label: 'Per minute', align: 'right', hide: 'sm', hint: 'At about 825 characters per minute of speech.', render: row => <PriceCell value={row.display.pricing && row.display.pricing.perMinute} /> },
         { key: 'voices', label: 'Voices', align: 'right', hide: 'md', render: row => <span className="vx-num">{(row.display.audio && row.display.audio.voiceCount) || '—'}</span> },
+        added,
         privacy
       ];
     }
@@ -1530,6 +1582,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         { key: 'dims', label: 'Dimensions', align: 'right', hide: 'sm', render: row => <span className="vx-num">{(row.display.embedding && row.display.embedding.dimensions) ? row.display.embedding.dimensions.toLocaleString('en-US') : '—'}</span> },
         { key: 'max', label: 'Max input', align: 'right', hide: 'md', render: row => <span className="vx-num">{tokens(row.display.embedding && row.display.embedding.maxInputTokens)}</span> },
         { key: 'price', label: 'Per 1M tokens', sort: 'price', align: 'right', render: row => <PriceCell value={row.price} strong /> },
+        added,
         privacy
       ];
     }
@@ -1537,7 +1590,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       { key: 'type', label: 'Type', hide: 'sm', render: row => <span className="vx-nowrap">{TASK_LABELS[row.display.task] || row.family.modality}</span> },
       { key: 'price', label: 'Price', align: 'right', hint: 'Blended per 1M tokens for text; per image, second, character or minute elsewhere.', render: row => <OfferPrice offer={row.offer} strong /> },
       { key: 'spec', label: 'Key spec', hide: 'md', render: row => <span className="vx-muted vx-nowrap">{keySpec(row.display)}</span> },
-      privacy, added
+      added, privacy
     ];
   };
 
@@ -1559,18 +1612,21 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     </>
   );
 
+  // Below sm each row is a card (model-hub.css). Changing a table's display
+  // drops the roles it implies, so they are given explicitly, and each cell
+  // carries its column's label for the card to show.
   const ExplorerTable = ({ rows, columns, sort, setSort, providers, now, showScope }) => (
     <div className="vx-table-wrap">
-      <table className="vx-table">
-        <thead>
-          <tr>
-            <th className="vx-th-model" aria-sort={sort === 'name' ? 'ascending' : undefined}>
+      <table className="vx-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" className="vx-th-model" aria-sort={sort === 'name' ? 'ascending' : undefined}>
               <button type="button" className={cls('vx-th-btn', sort === 'name' && 'is-sorted')} onClick={() => setSort('name')}>
                 Model<Icon name="chevronDown" size={12} className="vx-sort-icon is-up" />
               </button>
             </th>
             {columns.map(col => (
-              <th key={col.key} className={cls(col.align && `vx-al-${col.align}`, hideCls(col))} title={col.hint}
+              <th key={col.key} role="columnheader" className={cls(col.align && `vx-al-${col.align}`, hideCls(col), `vx-col-${col.key}`)} title={col.hint}
                 aria-sort={col.sort && sort === col.sort ? SORTS[col.sort].dir : undefined}>
                 {col.sort ? (
                   <button type="button" className={cls('vx-th-btn', sort === col.sort && 'is-sorted')} onClick={() => setSort(col.sort)}>
@@ -1582,11 +1638,13 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map(row => (
-            <tr key={row.family.slug}>
-              <td className="vx-td-model"><ModelCell row={row} providers={providers} now={now} showScope={showScope} /></td>
-              {columns.map(col => <td key={col.key} className={cls(col.align && `vx-al-${col.align}`, hideCls(col))}>{col.render(row)}</td>)}
+            <tr key={row.family.slug} role="row">
+              <td role="cell" className="vx-td-model"><ModelCell row={row} providers={providers} now={now} showScope={showScope} /></td>
+              {columns.map(col => (
+                <td key={col.key} role="cell" data-label={col.label} className={cls(col.align && `vx-al-${col.align}`, hideCls(col), `vx-col-${col.key}`)}>{col.render(row)}</td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -1611,16 +1669,22 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
               : <MediaFallback />}
           {isVideo && media ? <span className="vx-card-play"><Icon name="play" size={10} /></span> : null}
         </a>
+        {/* Status and privacy sit under the name rather than on the frame,
+            whose corners belong to a comparison's before and after labels. */}
         <div className="vx-card-body">
           <div className="vx-card-top">
             <a className="vx-card-name" href={href} title={family.name}>{family.name}</a>
             {showScope ? <TypeBadge family={family} /> : null}
             <CopyButton text={display.id} iconOnly label={`Copy model ID ${display.id}`} className="vx-row-copy" />
-            <StatusTags item={family} now={now} />
+          </div>
+          <div className="vx-card-meta">
+            <span className="vx-card-status"><StatusTags item={family} now={now} /></span>
+            <PrivacyStack tiers={family.privacy} />
           </div>
           <div className="vx-card-variants">
             {extra > 0 ? <span className="vx-list-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span> : null}
           </div>
+          {isVideo ? <ModeList modes={modeChips(family, catalog)} active={display.variant} labels={MODE_SHORT} /> : null}
           <div className="vx-card-foot">
             {isVideo && offer.status !== 'quoted' ? <span className="vx-card-price vx-muted">Priced by source length</span> : (
               <PriceTip breakdown={offer.breakdown}>
@@ -1630,18 +1694,17 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 </span>
               </PriceTip>
             )}
-            <PrivacyStack tiers={family.privacy} />
+            <span className="vx-card-date">Added {fmtAdded(addedAt(family), now)}</span>
           </div>
-          {isVideo ? <ModeList modes={modeChips(family, catalog)} active={display.variant} labels={MODE_SHORT} /> : null}
         </div>
       </article>
     );
   };
 
-  // List view: logo, name and price; the description when the
-  // catalog has one; then the model ID, type (when the results mix types),
-  // privacy and key specs on one line. Capabilities are left to the filters
-  // and the table.
+  // List view: logo, name and status tags, with privacy at the top right; the
+  // description when the catalog has one; then the variant count, type (when
+  // the results mix types) and key specs, with the price and date added at the
+  // bottom right. Capabilities are left to the filters and the table.
   const TYPE_LABELS = {
     chat: 'Text', decision: 'Decision', 'image-generation': 'Image', 'image-edit': 'Image edit', 'image-upscale': 'Upscale',
     'background-removal': 'Background removal', video: 'Video', tts: 'Text to speech', stt: 'Speech to text', music: 'Music', sfx: 'Sound effects', embedding: 'Embedding'
@@ -1650,12 +1713,12 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
   const rowPrice = row => {
     const { display, offer } = row;
     const p = display.pricing || {};
-    if (display.task === 'chat') return p.input != null ? <span title={TEXT_PRICES_HINT}>{textPrices(p).map(usd).join(' / ')}<span className="vx-muted"> per 1M</span></span> : null;
+    if (display.task === 'chat') return p.input != null ? <TextPrices model={display} unit="per 1M" /> : null;
     if (display.modality === 'video' && offer.status !== 'quoted') return <span className="vx-muted">By source</span>;
     return offer.value != null ? <OfferPrice offer={offer} /> : null;
   };
 
-  // The prices, cached input included, lead the row, so text lists limits
+  // The prices, cached input included, close the row, so text lists limits
   // rather than repeating them.
   const rowSummary = model => {
     if (model.task !== 'chat' || !model.text) return keySpec(model);
@@ -1674,21 +1737,24 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         const description = display.description || family.description;
         const type = TYPE_LABELS[display.task] || family.modality;
         const spec = rowSummary(display);
-        const details = [showType ? type : null, display.privacy === 'e2ee' ? null : privacySummary(family.privacy), spec === type || spec === TASK_LABELS[display.task] ? null : spec].filter(Boolean).join(' · ');
         return (
           <li key={family.slug} className="vx-list-row">
-            <div className="vx-list-top">
-              <ProviderLogo provider={provider} size={22} />
-              <a className="vx-list-name" href={modelHref(family, display.id)}>{display.privacy === 'e2ee' ? <>{family.name.replace(/ E2EE$/, '')} <Tag tone="e2ee" title={PRIVACY.e2ee.desc}><Icon name="lock" size={10} />E2EE</Tag></> : family.name}</a>
+            <ProviderLogo provider={provider} size={22} />
+            <div className="vx-list-title">
+              <a className="vx-list-name" href={modelHref(family, display.id)}>{family.name}</a>
               {showScope ? <TypeBadge family={family} /> : null}
               <StatusTags item={family} now={now} />
               <CopyButton text={display.id} iconOnly label={`Copy model ID ${display.id}`} className="vx-row-copy" />
-              <span className="vx-list-price">{rowPrice(row)}</span>
             </div>
+            <span className="vx-list-priv"><PrivacyStack tiers={family.privacy} /></span>
             {description ? <p className="vx-list-desc">{description}</p> : null}
             <div className="vx-list-sum">
               {extra > 0 ? <span className="vx-list-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span> : null}
-              <span>{details}</span>
+              <span>{[showType ? type : null, spec === type || spec === TASK_LABELS[display.task] ? null : spec].filter(Boolean).join(' · ')}</span>
+            </div>
+            <div className={cls('vx-list-foot', display.task === 'chat' && 'is-text')}>
+              <span className="vx-list-price">{rowPrice(row)}</span>
+              <span className="vx-list-date"><span className="vx-price-label">Added</span> {fmtAdded(addedAt(family), now)}</span>
             </div>
           </li>
         );
@@ -1791,8 +1857,8 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       // The drawer is modal: focus moves into it on open and back to the
       // toggle on close, Tab stays inside it and the page under it holds still.
       const drawer = document.getElementById('vx-filters');
-      const done = drawer && drawer.querySelector('.vx-rail-done');
-      if (done) done.focus();
+      const close = drawer && drawer.querySelector('.vx-rail-close');
+      if (close) close.focus();
       const root = document.documentElement;
       const overflow = root.style.overflow;
       root.style.overflow = 'hidden';
@@ -1834,10 +1900,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     const providers = catalog ? catalog.providers : {};
 
     const scoped = useMemo(() => (catalog ? catalog.families.filter(family => !scope || familyScope(family) === scope) : []), [catalog, scope]);
-    // The Status group shows only where the modality has beta or deprecated
-    // families, counted before search and filters so it doesn't come and go
-    // while typing. New alone doesn't keep it: New changes with the date, so
-    // the build-time first screen and the live view could disagree on it.
+    // Beta and Deprecated show only where the modality has such families,
+    // counted before search and filters so they don't come and go while
+    // typing.
     const statuses = useMemo(() => ({ beta: scoped.some(family => family.beta), deprecated: scoped.some(family => family.deprecated) }), [scoped]);
 
     const scopeCounts = useMemo(() => {
@@ -1891,7 +1956,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     const modelCount = rows.reduce((n, row) => n + row.family.variants.length, 0);
     const page = rows.slice(0, limit);
     const remaining = rows.length - page.length;
-    const columns = catalog ? explorerColumns(modality, task, filters, catalog) : [];
+    const columns = catalog ? explorerColumns(modality, task, filters, catalog, now) : [];
     const canGrid = modality === 'image' || modality === 'video';
     // A gallery link opened with text or audio in scope falls back to the list.
     const shownView = view === 'grid' && !canGrid ? 'list' : view;
@@ -1910,7 +1975,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           {catalog ? (
             <FilterRail modality={modality} task={task} scope={scope} scopeCounts={scopeCounts} onScope={chooseScope} statuses={statuses}
               filters={filters} setFilters={setFilters} facetCount={facetCount} providerCounts={providerCounts} providers={providers}
-              onClear={() => setFilters(EMPTY_FILTERS)} open={railOpen} onClose={() => setRailOpen(false)} />
+              onClear={() => setFilters(EMPTY_FILTERS)} open={railOpen} onClose={() => setRailOpen(false)} resultCount={rows.length} />
           ) : <aside className="vx-side vx-filters" aria-hidden="true" />}
           {railOpen ? <div className="vx-filters-backdrop" onClick={() => setRailOpen(false)} aria-hidden="true" /> : null}
 

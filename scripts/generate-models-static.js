@@ -122,6 +122,13 @@ function formatContext(model) {
   return formatTokenCount(model.model_spec?.availableContextTokens);
 }
 
+function formatAddedDate(model) {
+  if (!model.created) return '—';
+  const date = new Date(model.created * 1000);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${months[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
+}
+
 function getCapabilityLabels(model) {
   const caps = model.model_spec?.capabilities || {};
   const labels = [];
@@ -230,12 +237,14 @@ function renderTextTable(models) {
       formatPrice(pricing.input?.usd),
       formatPrice(pricing.output?.usd),
       formatContext(model),
+      formatTokenCount(model.model_spec?.maxCompletionTokens),
+      formatAddedDate(model),
       getPrivacyLabel(model),
       tableCell(getCapabilityLabels(model))
     ]);
   });
   return markdownTable(
-    ['Model', 'ID', 'Input', 'Output', 'Context', 'Privacy', 'Capabilities'],
+    ['Model', 'ID', 'Input', 'Output', 'Context', 'Max output', 'Added', 'Privacy', 'Capabilities'],
     rows
   );
 }
@@ -249,8 +258,8 @@ function renderImageTables(models) {
 
   return sections.map(([heading, group]) => {
     const table = markdownTable(
-      ['Model', 'ID', 'Price', 'Privacy'],
-      group.map(model => row(model, [tableCell(formatImagePrice(model)), getPrivacyLabel(model)]))
+      ['Model', 'ID', 'Price', 'Added', 'Privacy'],
+      group.map(model => row(model, [tableCell(formatImagePrice(model)), formatAddedDate(model), getPrivacyLabel(model)]))
     );
     const qualityTable = renderQualityTable(group);
     const qualitySection = qualityTable
@@ -264,9 +273,10 @@ function renderVideoTable(models) {
   const rows = liveModels(models, m => m.type === 'video').map(model => row(model, [
     getVideoType(model) || '—',
     'Variable — use Video Quote API',
+    formatAddedDate(model),
     getPrivacyLabel(model)
   ]));
-  return markdownTable(['Model', 'ID', 'Type', 'Pricing', 'Privacy'], rows);
+  return markdownTable(['Model', 'ID', 'Type', 'Pricing', 'Added', 'Privacy'], rows);
 }
 
 function renderTtsTable(models) {
@@ -275,10 +285,11 @@ function renderTtsTable(models) {
     return row(model, [
       formatPrice(model.model_spec?.pricing?.input?.usd),
       String(voices.length),
+      formatAddedDate(model),
       getPrivacyLabel(model)
     ]);
   });
-  return markdownTable(['Model', 'ID', 'Per 1M characters', 'Voices', 'Privacy'], rows);
+  return markdownTable(['Model', 'ID', 'Per 1M characters', 'Voices', 'Added', 'Privacy'], rows);
 }
 
 function renderVoiceTables(models) {
@@ -299,25 +310,27 @@ function renderAsrTable(models) {
   const rows = liveModels(models, m => m.type === 'asr').map(model => {
     const pricing = model.model_spec?.pricing || {};
     const price = pricing.per_audio_second?.usd ?? pricing.input?.usd;
-    return row(model, [formatPrice(price), getPrivacyLabel(model)]);
+    return row(model, [formatPrice(price), formatAddedDate(model), getPrivacyLabel(model)]);
   });
-  return markdownTable(['Model', 'ID', 'Per audio second', 'Privacy'], rows);
+  return markdownTable(['Model', 'ID', 'Per audio second', 'Added', 'Privacy'], rows);
 }
 
 function renderMusicTable(models) {
   const rows = liveModels(models, m => m.type === 'music').map(model => row(model, [
     tableCell(formatMusicPrice(model)),
+    formatAddedDate(model),
     getPrivacyLabel(model)
   ]));
-  return markdownTable(['Model', 'ID', 'Pricing', 'Privacy'], rows);
+  return markdownTable(['Model', 'ID', 'Pricing', 'Added', 'Privacy'], rows);
 }
 
 function renderEmbeddingTable(models) {
   const rows = liveModels(models, m => m.type === 'embedding').map(model => row(model, [
     formatPrice(model.model_spec?.pricing?.input?.usd),
+    formatAddedDate(model),
     getPrivacyLabel(model)
   ]));
-  return markdownTable(['Model', 'ID', 'Input (per 1M tokens)', 'Privacy'], rows);
+  return markdownTable(['Model', 'ID', 'Input (per 1M tokens)', 'Added', 'Privacy'], rows);
 }
 
 function renderDecisionTable(models) {
@@ -328,11 +341,12 @@ function renderDecisionTable(models) {
       formatDecisionTokenPrice(spec.pricing?.output?.usd),
       formatTokenCount(spec.maxStateTokens),
       formatTokenCount(spec.maxTotalTokens),
+      formatAddedDate(model),
       getPrivacyLabel(model)
     ]);
   });
   return markdownTable(
-    ['Model', 'ID', 'Input', 'Output', 'State + longest question', 'Total request', 'Privacy'],
+    ['Model', 'ID', 'Input', 'Output', 'State + longest question', 'Total request', 'Added', 'Privacy'],
     rows
   );
 }
