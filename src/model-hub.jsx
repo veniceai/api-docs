@@ -1694,8 +1694,8 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
 
   // List view: logo, name and status tags, with privacy at the top right; the
   // description when the catalog has one; then the variant count, type (when
-  // the results mix types) and key specs, with the price at the bottom right.
-  // Capabilities are left to the filters and the table.
+  // the results mix types) and key specs, with the price and date added at the
+  // bottom right. Capabilities are left to the filters and the table.
   const TYPE_LABELS = {
     chat: 'Text', decision: 'Decision', 'image-generation': 'Image', 'image-edit': 'Image edit', 'image-upscale': 'Upscale',
     'background-removal': 'Background removal', video: 'Video', tts: 'Text to speech', stt: 'Speech to text', music: 'Music', sfx: 'Sound effects', embedding: 'Embedding'
@@ -1745,6 +1745,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             </div>
             <div className="vx-list-foot">
               <span className="vx-list-price">{rowPrice(row)}</span>
+              <span className="vx-list-date"><span className="vx-price-label">Added</span> {fmtAdded(addedAt(family), now)}</span>
             </div>
           </li>
         );
