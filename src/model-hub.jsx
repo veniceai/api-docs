@@ -1156,7 +1156,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
 
   // The filter column; below 1024px it opens as a drawer from the toolbar.
   const DRAWER_MAX_WIDTH = 1024;
-  const FilterRail = ({ modality, task, scope, scopeCounts, onScope, statuses, filters, setFilters, facetCount, providerCounts, providers, onClear, open, onClose }) => {
+  const FilterRail = ({ modality, task, scope, scopeCounts, onScope, statuses, filters, setFilters, facetCount, providerCounts, providers, onClear, open, onClose, resultCount }) => {
     const toggleIn = (key, value) => setFilters(prev => ({ ...prev, [key]: prev[key].includes(value) ? prev[key].filter(v => v !== value) : [...prev[key], value] }));
     // An option nothing in scope matches is disabled unless already checked.
     // A checked status stays, so it can be unchecked.
@@ -1187,7 +1187,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           <div className="vx-rail-head">
             <span>Filters</span>
             {count ? <button type="button" className="vx-link-btn" onClick={onClear}>Clear all ({count})</button> : null}
-            <button type="button" className="vx-btn vx-btn-sm vx-rail-done" onClick={onClose}>Done</button>
+            <button type="button" className="vx-icon-btn vx-rail-close" onClick={onClose} aria-label="Close filters"><Icon name="x" size={18} /></button>
           </div>
 
           <FilterGroup title="Modality" icon="layers" role="radiogroup">
@@ -1261,6 +1261,11 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
               <button type="button" className="vx-link-btn vx-more" onClick={() => setShowAll(!showAll)}>{showAll ? 'Show fewer' : `Show all ${providerList.length}`}</button>
             ) : null}
           </FilterGroup>
+        </div>
+        {/* The drawer's way out, at the bottom where a thumb is, naming what
+            closing it shows. */}
+        <div className="vx-rail-foot">
+          <button type="button" className="vx-btn vx-rail-done" onClick={onClose}>{resultCount === 0 ? 'No models match' : `Show ${plural(resultCount, 'model')}`}</button>
         </div>
       </aside>
     );
@@ -1834,8 +1839,8 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       // The drawer is modal: focus moves into it on open and back to the
       // toggle on close, Tab stays inside it and the page under it holds still.
       const drawer = document.getElementById('vx-filters');
-      const done = drawer && drawer.querySelector('.vx-rail-done');
-      if (done) done.focus();
+      const close = drawer && drawer.querySelector('.vx-rail-close');
+      if (close) close.focus();
       const root = document.documentElement;
       const overflow = root.style.overflow;
       root.style.overflow = 'hidden';
@@ -1952,7 +1957,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           {catalog ? (
             <FilterRail modality={modality} task={task} scope={scope} scopeCounts={scopeCounts} onScope={chooseScope} statuses={statuses}
               filters={filters} setFilters={setFilters} facetCount={facetCount} providerCounts={providerCounts} providers={providers}
-              onClear={() => setFilters(EMPTY_FILTERS)} open={railOpen} onClose={() => setRailOpen(false)} />
+              onClear={() => setFilters(EMPTY_FILTERS)} open={railOpen} onClose={() => setRailOpen(false)} resultCount={rows.length} />
           ) : <aside className="vx-side vx-filters" aria-hidden="true" />}
           {railOpen ? <div className="vx-filters-backdrop" onClick={() => setRailOpen(false)} aria-hidden="true" /> : null}
 
