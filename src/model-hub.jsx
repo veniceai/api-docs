@@ -1686,6 +1686,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 </span>
               </PriceTip>
             )}
+            <span className="vx-card-date">Added {fmtAdded(addedAt(family), now)}</span>
           </div>
         </div>
       </article>
