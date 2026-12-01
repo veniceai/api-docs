@@ -1663,6 +1663,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
           <div className="vx-card-variants">
             {extra > 0 ? <span className="vx-list-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span> : null}
           </div>
+          {isVideo ? <ModeList modes={modeChips(family, catalog)} active={display.variant} labels={MODE_SHORT} /> : null}
           <div className="vx-card-foot">
             {isVideo && offer.status !== 'quoted' ? <span className="vx-card-price vx-muted">Priced by source length</span> : (
               <PriceTip breakdown={offer.breakdown}>
@@ -1673,7 +1674,6 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
               </PriceTip>
             )}
           </div>
-          {isVideo ? <ModeList modes={modeChips(family, catalog)} active={display.variant} labels={MODE_SHORT} /> : null}
         </div>
       </article>
     );
