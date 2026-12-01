@@ -587,9 +587,14 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     return scope ? <span className={`vx-type vx-type-${scope.key}`} role="img" aria-label={scope.label} data-tip-label={scope.label} title={SCOPE_BLURBS[scope.key]} /> : null;
   };
 
+  // A family's `created` is its first variant's launch and `updated` its
+  // newest. New and Added follow the newest, so a family that gains variants
+  // reads as new again.
+  const addedAt = item => item.updated || item.created;
+
   const StatusTags = ({ item, now }) => (
     <>
-      {isNew(item.created, now) ? <Tag tone="new" title="Added in the last 30 days.">New</Tag> : null}
+      {isNew(addedAt(item), now) ? <Tag tone="new" title="Added in the last 30 days.">New</Tag> : null}
       {item.beta ? <Tag tone="beta" title="Experimental. May change or be removed without notice.">Beta</Tag> : null}
       {item.deprecated || item.deprecation ? <Tag tone="deprecated" title="Scheduled for removal. See Deprecations.">Deprecated</Tag> : null}
     </>
