@@ -1743,7 +1743,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
               {extra > 0 ? <span className="vx-list-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span> : null}
               <span>{[showType ? type : null, spec === type || spec === TASK_LABELS[display.task] ? null : spec].filter(Boolean).join(' · ')}</span>
             </div>
-            <div className="vx-list-foot">
+            <div className={cls('vx-list-foot', display.task === 'chat' && 'is-text')}>
               <span className="vx-list-price">{rowPrice(row)}</span>
               <span className="vx-list-date"><span className="vx-price-label">Added</span> {fmtAdded(addedAt(family), now)}</span>
             </div>
