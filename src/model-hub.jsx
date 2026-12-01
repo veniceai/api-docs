@@ -1648,12 +1648,17 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
               : <MediaFallback />}
           {isVideo && media ? <span className="vx-card-play"><Icon name="play" size={10} /></span> : null}
         </a>
+        {/* Status and privacy sit under the name rather than on the frame,
+            whose corners belong to a comparison's before and after labels. */}
         <div className="vx-card-body">
           <div className="vx-card-top">
             <a className="vx-card-name" href={href} title={family.name}>{family.name}</a>
             {showScope ? <TypeBadge family={family} /> : null}
             <CopyButton text={display.id} iconOnly label={`Copy model ID ${display.id}`} className="vx-row-copy" />
-            <StatusTags item={family} now={now} />
+          </div>
+          <div className="vx-card-meta">
+            <span className="vx-card-status"><StatusTags item={family} now={now} /></span>
+            <PrivacyStack tiers={family.privacy} />
           </div>
           <div className="vx-card-variants">
             {extra > 0 ? <span className="vx-list-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span> : null}
@@ -1667,7 +1672,6 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 </span>
               </PriceTip>
             )}
-            <PrivacyStack tiers={family.privacy} />
           </div>
           {isVideo ? <ModeList modes={modeChips(family, catalog)} active={display.variant} labels={MODE_SHORT} /> : null}
         </div>
