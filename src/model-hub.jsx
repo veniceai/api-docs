@@ -1224,13 +1224,13 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             </>
           ) : null}
 
-          {hasStatus('beta') || hasStatus('deprecated') || filters.flags.includes('new') ? (
-            <FilterGroup title="Status" icon="clock">
-              {option('flags', 'new', 'New', 'Added in the last 30 days.')}
-              {hasStatus('beta') ? option('flags', 'beta', 'Beta', 'Experimental. May change or be removed without notice.') : null}
-              {hasStatus('deprecated') ? option('flags', 'deprecated', 'Deprecated', 'Scheduled for removal. See Deprecations.') : null}
-            </FilterGroup>
-          ) : null}
+          {/* New is always offered, since what is new changes with the date;
+              Beta and Deprecated only where the modality has any. */}
+          <FilterGroup title="Status" icon="clock">
+            {option('flags', 'new', 'New', 'Added in the last 30 days.')}
+            {hasStatus('beta') ? option('flags', 'beta', 'Beta', 'Experimental. May change or be removed without notice.') : null}
+            {hasStatus('deprecated') ? option('flags', 'deprecated', 'Deprecated', 'Scheduled for removal. See Deprecations.') : null}
+          </FilterGroup>
 
           <FilterGroup title="Attributes" icon="sliders">
             {option('flags', 'open', 'Open weights')}
@@ -1839,10 +1839,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     const providers = catalog ? catalog.providers : {};
 
     const scoped = useMemo(() => (catalog ? catalog.families.filter(family => !scope || familyScope(family) === scope) : []), [catalog, scope]);
-    // The Status group shows only where the modality has beta or deprecated
-    // families, counted before search and filters so it doesn't come and go
-    // while typing. New alone doesn't keep it: New changes with the date, so
-    // the build-time first screen and the live view could disagree on it.
+    // Beta and Deprecated show only where the modality has such families,
+    // counted before search and filters so they don't come and go while
+    // typing.
     const statuses = useMemo(() => ({ beta: scoped.some(family => family.beta), deprecated: scoped.some(family => family.deprecated) }), [scoped]);
 
     const scopeCounts = useMemo(() => {
