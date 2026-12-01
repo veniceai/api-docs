@@ -1447,7 +1447,6 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
   );
 
   const modelHref = (family, id) => `/models/${family.slug}${id !== family.primary ? `?v=${encodeURIComponent(id)}` : ''}`;
-  const privacySummary = tiers => privacyTiers(tiers).map(tier => (PRIVACY[tier] ? PRIVACY[tier].label : tier)).join(', ');
 
   // Each price is a unit that wraps whole, with no separator that a narrow row
   // could strand at the start of a line.
@@ -1676,10 +1675,10 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     );
   };
 
-  // List view: logo, name and price; the description when the
-  // catalog has one; then the model ID, type (when the results mix types),
-  // privacy and key specs on one line. Capabilities are left to the filters
-  // and the table.
+  // List view: logo, name and status tags, with privacy at the top right; the
+  // description when the catalog has one; then the variant count, type (when
+  // the results mix types) and key specs, with the price at the bottom right.
+  // Capabilities are left to the filters and the table.
   const TYPE_LABELS = {
     chat: 'Text', decision: 'Decision', 'image-generation': 'Image', 'image-edit': 'Image edit', 'image-upscale': 'Upscale',
     'background-removal': 'Background removal', video: 'Video', tts: 'Text to speech', stt: 'Speech to text', music: 'Music', sfx: 'Sound effects', embedding: 'Embedding'
@@ -1693,7 +1692,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     return offer.value != null ? <OfferPrice offer={offer} /> : null;
   };
 
-  // The prices, cached input included, lead the row, so text lists limits
+  // The prices, cached input included, close the row, so text lists limits
   // rather than repeating them.
   const rowSummary = model => {
     if (model.task !== 'chat' || !model.text) return keySpec(model);
@@ -1712,21 +1711,23 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
         const description = display.description || family.description;
         const type = TYPE_LABELS[display.task] || family.modality;
         const spec = rowSummary(display);
-        const details = [showType ? type : null, display.privacy === 'e2ee' ? null : privacySummary(family.privacy), spec === type || spec === TASK_LABELS[display.task] ? null : spec].filter(Boolean).join(' · ');
         return (
           <li key={family.slug} className="vx-list-row">
-            <div className="vx-list-top">
-              <ProviderLogo provider={provider} size={22} />
-              <a className="vx-list-name" href={modelHref(family, display.id)}>{display.privacy === 'e2ee' ? <>{family.name.replace(/ E2EE$/, '')} <Tag tone="e2ee" title={PRIVACY.e2ee.desc}><Icon name="lock" size={10} />E2EE</Tag></> : family.name}</a>
+            <ProviderLogo provider={provider} size={22} />
+            <div className="vx-list-title">
+              <a className="vx-list-name" href={modelHref(family, display.id)}>{family.name}</a>
               {showScope ? <TypeBadge family={family} /> : null}
               <StatusTags item={family} now={now} />
               <CopyButton text={display.id} iconOnly label={`Copy model ID ${display.id}`} className="vx-row-copy" />
-              <span className="vx-list-price">{rowPrice(row)}</span>
             </div>
+            <span className="vx-list-priv"><PrivacyStack tiers={family.privacy} /></span>
             {description ? <p className="vx-list-desc">{description}</p> : null}
             <div className="vx-list-sum">
               {extra > 0 ? <span className="vx-list-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span> : null}
-              <span>{details}</span>
+              <span>{[showType ? type : null, spec === type || spec === TASK_LABELS[display.task] ? null : spec].filter(Boolean).join(' · ')}</span>
+            </div>
+            <div className="vx-list-foot">
+              <span className="vx-list-price">{rowPrice(row)}</span>
             </div>
           </li>
         );
