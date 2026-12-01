@@ -1449,10 +1449,29 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
   const modelHref = (family, id) => `/models/${family.slug}${id !== family.primary ? `?v=${encodeURIComponent(id)}` : ''}`;
   const privacySummary = tiers => privacyTiers(tiers).map(tier => (PRIVACY[tier] ? PRIVACY[tier].label : tier)).join(', ');
 
+  // Each price is a unit that wraps whole, with no separator that a narrow row
+  // could strand at the start of a line.
+  const TextPrices = ({ model }) => {
+    const p = model.pricing || {};
+    if (p.input == null && p.output == null) return null;
+    const parts = [['Input', p.input], ['Output', p.output], ['Cached', p.cacheRead]];
+    return (
+      <span className="vx-textprices" title={TEXT_PRICES_HINT}>
+        {parts.filter(([, value]) => value != null).map(([label, value]) => (
+          <span key={label} className="vx-textprice">
+            <span className="vx-price-label">{label}</span>
+            <span className="vx-price-value">{usd(value)}</span>
+          </span>
+        ))}
+      </span>
+    );
+  };
+
   const ModelCell = ({ row, providers, now, showScope }) => {
     const { family, display } = row;
     const provider = providers[family.provider];
     const extra = family.variants.length - 1;
+    const text = display.modality === 'text';
     return (
       <div className="vx-mcell">
         <ProviderLogo provider={provider} size={28} />
@@ -1464,6 +1483,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
             <StatusTags item={family} now={now} />
           </div>
           {extra > 0 ? <div className="vx-mcell-sub"><span className="vx-mcell-more" title={family.variants.join('\n')}>{moreText(display, extra)}</span></div> : null}
+          {text ? <div className="vx-mcell-prices"><TextPrices model={display} /></div> : null}
           <div className="vx-mcell-mobile">{keySpec(display)}</div>
         </div>
       </div>
@@ -1487,9 +1507,6 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     if (modality === 'text') {
       return [
         { key: 'context', label: 'Context', sort: 'context', align: 'right', hide: 'sm', render: row => <span className="vx-num">{tokens(row.display.text && row.display.text.context)}</span> },
-        { key: 'input', label: 'Input', sort: 'input', align: 'right', hide: 'md', render: row => <PriceCell value={row.display.pricing && row.display.pricing.input} /> },
-        { key: 'output', label: 'Output', sort: 'output', align: 'right', hide: 'md', render: row => <PriceCell value={row.display.pricing && row.display.pricing.output} /> },
-        { key: 'cache', label: 'Cached', align: 'right', hide: 'md', hint: 'Cached input (prompt cache read)', render: row => <PriceCell value={row.display.pricing && row.display.pricing.cacheRead} /> },
         { key: 'blended', label: 'Blended', sort: 'price', align: 'right', hint: 'Blended = (3 × input + output) / 4, the mix Artificial Analysis uses.', render: row => <PriceCell value={row.price} strong /> },
         { key: 'caps', label: 'Capabilities', hide: 'lg', render: row => <CapIcons model={row.display} /> },
         privacy
