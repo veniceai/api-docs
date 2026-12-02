@@ -619,8 +619,8 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | Wan 2.7 | `wan-2-7-text-to-video` | Text to video | $0.11 to $0.14 | Anonymized |
 | Wan 2.7 | `wan-2-7-image-to-video` | Image to video | $0.11 to $0.14 | Anonymized |
 | Wan 2.7 Edit | `wan-2-7-video-to-video` | Video edit | Priced by source | Anonymized |
-| Wan 2.7 Enhanced | `wan-2-7-enhanced-text-to-video` | Text to video | $0.1287 to $0.198 | Anonymized |
-| Wan 2.7 Enhanced | `wan-2-7-enhanced-image-to-video` | Image to video | $0.1287 to $0.198 | Anonymized |
+| Wan 2.7 Enhanced | `wan-2-7-enhanced-text-to-video` | Text to video | $0.1433 to $0.22 | Anonymized |
+| Wan 2.7 Enhanced | `wan-2-7-enhanced-image-to-video` | Image to video | $0.1433 to $0.22 | Anonymized |
 | Wan 2.7 Reference | `wan-2-7-reference-to-video` | Reference to video | $0.11 to $0.14 | Anonymized |
 | Wan 3.0 | `wan-3-0-text-to-video` | Text to video | $0.065 to $0.26 | Anonymized |
 | Wan 3.0 | `wan-3-0-image-to-video` | Image to video | $0.065 to $0.26 | Anonymized |
