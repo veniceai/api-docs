@@ -5,7 +5,7 @@ info:
   description: The Venice.ai API.
   termsOfService: https://venice.ai/legal/tos
   title: Venice.ai API
-  version: "20261130.180941"
+  version: "20261202.162000"
   x-guidance: >-
     Venice.ai is an OpenAI-compatible inference API supporting text, image,
     audio, and video generation.
@@ -290,6 +290,13 @@ components:
             rejected again. Absent on other 422 errors, such as an input image
             that exceeds the pixel limit."
           example: true
+        credits_refunded:
+          type: boolean
+          description: "Present on every content-policy rejection: whether the request
+            ended without a charge. False when the image was generated and then
+            rejected by moderation, which is charged. Absent on other 422
+            errors."
+          example: true
       required:
         - error
     ProviderContentPolicyError:
@@ -326,6 +333,19 @@ components:
             - credits_refunded
       required:
         - error
+    VideoTaskFailedError:
+      type: object
+      properties:
+        error:
+          type: string
+          description: A description of the error
+        credits_refunded:
+          type: boolean
+          description: Whether the credits for the video were refunded.
+          example: true
+      required:
+        - error
+        - credits_refunded
     PayloadTooLargeError:
       type: object
       properties:
@@ -10532,6 +10552,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/StandardError"
+        "422":
+          description: The request violates the content policy of Venice.ai or the model
+            provider, or an input image exceeds the pixel limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImageContentViolationError"
         "429":
           description: Rate limit exceeded
           content:
@@ -10829,6 +10856,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/StandardError"
+        "422":
+          description: The request violates the content policy of Venice.ai or the model
+            provider, or an input image exceeds the pixel limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImageContentViolationError"
         "429":
           description: Rate limit exceeded
           content:
@@ -15191,7 +15225,10 @@ paths:
   /video/retrieve:
     post:
       description: Retrieve a video generation result. Returns the video file if
-        completed, or a status if the request is still processing.
+        completed, or a status if the request is still processing. A video that
+        failed while it was being submitted returns the same error on every
+        poll, with `credits_refunded` reporting whether its credits were
+        refunded.
       operationId: retrieveVideo
       summary: /api/v1/video/retrieve
       tags:
@@ -15252,11 +15289,20 @@ paths:
                 format: binary
                 type: string
         "400":
-          description: Invalid request parameters
+          description: Invalid request parameters. A failure saved at submit time and
+            replayed here also includes `credits_refunded`.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/DetailedError"
+                allOf:
+                  - $ref: "#/components/schemas/DetailedError"
+                  - properties:
+                      credits_refunded:
+                        description: "Present when retrieve replays a failure saved at submit time:
+                          whether the video credits were refunded. Absent when
+                          retrieve itself rejects the poll."
+                        type: boolean
+                    type: object
         "401":
           description: |-
             - Authentication failed
@@ -15287,19 +15333,49 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/StandardError"
+        "413":
+          description: The request payload is too large. Please reduce the size of your
+            request. A failure saved at submit time and replayed here also
+            includes `credits_refunded`.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/PayloadTooLargeError"
+                  - properties:
+                      credits_refunded:
+                        description: "Present when retrieve replays a failure saved at submit time:
+                          whether the video credits were refunded. Absent when
+                          retrieve itself rejects the poll."
+                        type: boolean
+                    type: object
         "422":
-          description: The selected model provider rejected this request due to its
-            content policies.
+          description: The video was rejected or failed. A content-policy rejection after
+            the provider accepted the video returns the
+            `provider_content_policy` object. Other failures, including a
+            content-policy block while the video was being submitted, return the
+            error message with `credits_refunded`.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ProviderContentPolicyError"
+                oneOf:
+                  - $ref: "#/components/schemas/ProviderContentPolicyError"
+                  - $ref: "#/components/schemas/VideoTaskFailedError"
         "500":
-          description: Inference processing failed
+          description: Inference processing failed. A failure saved at submit time and
+            replayed here also includes `credits_refunded`.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/StandardError"
+                allOf:
+                  - $ref: "#/components/schemas/StandardError"
+                  - properties:
+                      credits_refunded:
+                        description: "Present when retrieve replays a failure saved at submit time:
+                          whether the video credits were refunded. Absent when
+                          retrieve itself rejects the poll."
+                        type: boolean
+                    type: object
         "503":
           description: The model is at capacity. Please try again later.
           content:
