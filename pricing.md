@@ -54,11 +54,11 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | $2.00 | $10.00 | $0.10 | $2.50 | Anonymized |
 | DeepSeek V3.2 | `deepseek-v3.2` | $0.26 | $0.38 | $0.13 | — | Private |
 | DeepSeek V4 Flash 0423 | `deepseek-v4-flash` | $0.138 | $0.275 | $0.028 | — | Private |
-| DeepSeek V4 Flash 0731 | `deepseek-v4-flash-0731` | $0.13 | $0.26 | $0.028 | — | Private |
+| DeepSeek V4 Flash 0731 (Retiring) | `deepseek-v4-flash-0731` | $0.13 | $0.26 | $0.028 | — | Private |
 | DeepSeek V4 Flash 0731 Fast | `deepseek-v4-flash-0731-fast` | $0.35 | $0.70 | $0.0875 | — | Private |
 | DeepSeek V4 Pro | `deepseek-v4-pro` | $1.65 | $3.301 | $0.33 | — | Private |
 | DeepSeek V4 Pro 0813 | `deepseek-v4-pro-0813` | $1.65 | $4.95 | $0.165 | — | Private |
-| DeepSeek V4.1 Flash | `deepseek-v4-1-flash` | $0.30 | $1.20 | $0.0075 | — | Private |
+| DeepSeek V4.1 Flash (Retiring) | `deepseek-v4-1-flash` | $0.30 | $1.20 | $0.0075 | — | Private |
 | DeepSeek v4.1 Flash (1017) | `deepseek-v4-1-flash-1017` | $0.30 | $1.20 | $0.0075 | — | Private |
 | DeepSeek V4.1 Flash 1017 | `e2ee-deepseek-v4-1-flash-1017` | $0.30 | $1.20 | $0.006 | — | E2EE |
 | DeepSeek V4.1 Flash 1017 Abliterated | `e2ee-deepseek-v4-1-flash-1017-abliterated` | $0.375 | $1.50 | $0.0075 | — | E2EE |
@@ -143,7 +143,7 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Muse Spark Open | `muse-spark-open` | $1.5625 | $5.3125 | $0.1875 | — | Private |
 | Muse Wonder | `muse-wonder` | $5.00 | $25.00 | $0.25 | — | Anonymized |
 | NVIDIA Nemotron 3 Nano 30B (Retiring) | `nvidia-nemotron-3-nano-30b-a3b` | $0.075 | $0.30 | — | — | Private |
-| NVIDIA Nemotron 3 Ultra | `nvidia-nemotron-3-ultra-550b-a55b` | $0.50 | $2.20 | $0.10 | — | Private |
+| NVIDIA Nemotron 3 Ultra (Retiring) | `nvidia-nemotron-3-ultra-550b-a55b` | $0.50 | $2.20 | $0.10 | — | Private |
 | NVIDIA Nemotron 3.5 Lightning 30B | `nvidia-nemotron-3-5-lightning-30b-a3b` | $0.075 | $0.30 | — | — | Private |
 | NVIDIA Nemotron 3.5 Super VL 120B | `nvidia-nemotron-3-5-super-vl-120b-a12b` | $0.20 | $0.50 | $0.04 | — | Private |
 | OpenAI GPT OSS 120B | `openai-gpt-oss-120b` | $0.07 | $0.30 | — | — | Private |
