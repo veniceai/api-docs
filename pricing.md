@@ -36,6 +36,7 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Aion 3.0 Mini | `aion-labs-aion-3-0-mini` | $0.875 | $1.75 | $0.225 | — | Anonymized |
 | Aion 3.5 | `aion-labs-aion-3-5` | $3.75 | $7.50 | $0.9375 | — | Anonymized |
 | Aion 3.5 Mini | `aion-labs-aion-3-5-mini` | $0.875 | $1.75 | $0.225 | — | Anonymized |
+| Amazon Ergo 1.0 | `amazon-ergo-1-0` | $1.00 | $3.00 | $0.03 | — | Anonymized |
 | Claude Fable 5 | `claude-fable-5` | $10.00 | $50.00 | $1.00 | $12.50 | Anonymized |
 | Claude Fable 5.1 | `claude-fable-5-1` | $10.00 | $50.00 | $0.25 | $12.50 | Anonymized |
 | Claude Fable 5.2 | `claude-fable-5-2` | $8.00 | $40.00 | $0.20 | $10.00 | Anonymized |
@@ -53,11 +54,11 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | $2.00 | $10.00 | $0.10 | $2.50 | Anonymized |
 | DeepSeek V3.2 | `deepseek-v3.2` | $0.26 | $0.38 | $0.13 | — | Private |
 | DeepSeek V4 Flash 0423 | `deepseek-v4-flash` | $0.138 | $0.275 | $0.028 | — | Private |
-| DeepSeek V4 Flash 0731 | `deepseek-v4-flash-0731` | $0.13 | $0.26 | $0.028 | — | Private |
+| DeepSeek V4 Flash 0731 (Retiring) | `deepseek-v4-flash-0731` | $0.13 | $0.26 | $0.028 | — | Private |
 | DeepSeek V4 Flash 0731 Fast | `deepseek-v4-flash-0731-fast` | $0.35 | $0.70 | $0.0875 | — | Private |
 | DeepSeek V4 Pro | `deepseek-v4-pro` | $1.65 | $3.301 | $0.33 | — | Private |
 | DeepSeek V4 Pro 0813 | `deepseek-v4-pro-0813` | $1.65 | $4.95 | $0.165 | — | Private |
-| DeepSeek V4.1 Flash | `deepseek-v4-1-flash` | $0.30 | $1.20 | $0.0075 | — | Private |
+| DeepSeek V4.1 Flash (Retiring) | `deepseek-v4-1-flash` | $0.30 | $1.20 | $0.0075 | — | Private |
 | DeepSeek v4.1 Flash (1017) | `deepseek-v4-1-flash-1017` | $0.30 | $1.20 | $0.0075 | — | Private |
 | DeepSeek V4.1 Flash 1017 | `e2ee-deepseek-v4-1-flash-1017` | $0.30 | $1.20 | $0.006 | — | E2EE |
 | DeepSeek V4.1 Flash 1017 Abliterated | `e2ee-deepseek-v4-1-flash-1017-abliterated` | $0.375 | $1.50 | $0.0075 | — | E2EE |
@@ -80,7 +81,6 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | GLM 4.7 | `zai-org-glm-4.7` | $0.40 | $1.75 | $0.08 | — | Private |
 | GLM 4.7 Flash Heretic | `olafangensan-glm-4.7-flash-heretic` | $0.07 | $0.40 | $0.035 | — | Private |
 | GLM 5 Turbo | `z-ai-glm-5-turbo` | $1.20 | $4.00 | $0.24 | — | Anonymized |
-| GLM 5.1 (Retiring) | `zai-org-glm-5-1` | $1.33 | $4.18 | $0.247 | — | Private |
 | GLM 5.2 | `zai-org-glm-5-2` | $1.40 | $4.40 | $0.26 | — | Private |
 | GLM 5.3 | `e2ee-glm-5-3-p` | $1.75 | $5.50 | $0.325 | — | E2EE |
 | GLM 5.3 | `z-ai-glm-5-3` | $1.75 | $5.50 | $0.325 | — | Private |
@@ -102,8 +102,8 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | GPT-5.5 Pro | `openai-gpt-55-pro` | $30.00 | $180.00 | — | — | Anonymized |
 | GPT-5.6 Luna | `openai-gpt-56-luna` | $0.20 | $1.20 | $0.02 | $0.25 | Anonymized |
 | GPT-5.6 Luna Pro | `openai-gpt-56-luna-pro` | $0.20 | $1.20 | $0.02 | $0.25 | Anonymized |
-| GPT-5.6 Sol | `openai-gpt-56-sol` | $4.00 | $20.00 | $0.40 | $5.00 | Anonymized |
-| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | $4.00 | $20.00 | $0.40 | $5.00 | Anonymized |
+| GPT-5.6 Sol | `openai-gpt-56-sol` | $5.00 | $30.00 | $0.50 | $6.25 | Anonymized |
+| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | $5.00 | $30.00 | $0.50 | $6.25 | Anonymized |
 | GPT-5.6 Terra | `openai-gpt-56-terra` | $2.00 | $12.00 | $0.20 | $2.50 | Anonymized |
 | GPT-5.6 Terra Pro | `openai-gpt-56-terra-pro` | $2.00 | $12.00 | $0.20 | $2.50 | Anonymized |
 | GPT-6 Astra | `openai-gpt-6-astra` | $10.00 | $50.00 | $1.00 | $12.50 | Anonymized |
@@ -124,7 +124,6 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Grok 4.6 | `grok-4-6` | $2.27 | $6.80 | $0.57 | — | Private |
 | Grok 4.7 | `grok-4-7` | $2.27 | $6.80 | $0.57 | — | Private |
 | Hy4 | `hy4` | $1.0425 | $3.12625 | $0.0525 | — | Private |
-| Hy4 Preview (Retiring) | `hy4-preview` | $1.0425 | $3.12625 | $0.0525 | — | Private |
 | Inkling 2 Mini | `inkling-2-mini` | $0.12 | $0.50 | $0.024 | — | Private |
 | Kimi K2.6 | `kimi-k2-6` | $0.75 | $3.50 | $0.16 | — | Private |
 | Kimi K3 | `kimi-k3` | $3.75 | $18.75 | $0.375 | — | Private |
@@ -144,7 +143,7 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Muse Spark Open | `muse-spark-open` | $1.5625 | $5.3125 | $0.1875 | — | Private |
 | Muse Wonder | `muse-wonder` | $5.00 | $25.00 | $0.25 | — | Anonymized |
 | NVIDIA Nemotron 3 Nano 30B (Retiring) | `nvidia-nemotron-3-nano-30b-a3b` | $0.075 | $0.30 | — | — | Private |
-| NVIDIA Nemotron 3 Ultra | `nvidia-nemotron-3-ultra-550b-a55b` | $0.50 | $2.20 | $0.10 | — | Private |
+| NVIDIA Nemotron 3 Ultra (Retiring) | `nvidia-nemotron-3-ultra-550b-a55b` | $0.50 | $2.20 | $0.10 | — | Private |
 | NVIDIA Nemotron 3.5 Lightning 30B | `nvidia-nemotron-3-5-lightning-30b-a3b` | $0.075 | $0.30 | — | — | Private |
 | NVIDIA Nemotron 3.5 Super VL 120B | `nvidia-nemotron-3-5-super-vl-120b-a12b` | $0.20 | $0.50 | $0.04 | — | Private |
 | OpenAI GPT OSS 120B | `openai-gpt-oss-120b` | $0.07 | $0.30 | — | — | Private |
@@ -187,8 +186,8 @@ These models switch to higher rates once a request's input passes the threshold.
 | GPT-5.5 Pro | `openai-gpt-55-pro` | 272K tokens | $60.00 | $270.00 | — | — |
 | GPT-5.6 Luna | `openai-gpt-56-luna` | 272K tokens | $0.40 | $1.80 | $0.04 | $0.50 |
 | GPT-5.6 Luna Pro | `openai-gpt-56-luna-pro` | 272K tokens | $0.40 | $1.80 | $0.04 | $0.50 |
-| GPT-5.6 Sol | `openai-gpt-56-sol` | 272K tokens | $8.00 | $30.00 | $0.80 | $10.00 |
-| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | 272K tokens | $8.00 | $30.00 | $0.80 | $10.00 |
+| GPT-5.6 Sol | `openai-gpt-56-sol` | 272K tokens | $10.00 | $45.00 | $1.00 | $12.50 |
+| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | 272K tokens | $10.00 | $45.00 | $1.00 | $12.50 |
 | GPT-5.6 Terra | `openai-gpt-56-terra` | 272K tokens | $4.00 | $18.00 | $0.40 | $5.00 |
 | GPT-5.6 Terra Pro | `openai-gpt-56-terra-pro` | 272K tokens | $4.00 | $18.00 | $0.40 | $5.00 |
 | GPT-6 Astra | `openai-gpt-6-astra` | 272K tokens | $20.00 | $75.00 | $2.00 | $25.00 |
