@@ -124,7 +124,6 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Grok 4.6 | `grok-4-6` | $2.27 | $6.80 | $0.57 | — | Private |
 | Grok 4.7 | `grok-4-7` | $2.27 | $6.80 | $0.57 | — | Private |
 | Hy4 | `hy4` | $1.0425 | $3.12625 | $0.0525 | — | Private |
-| Hy4 Preview (Retiring) | `hy4-preview` | $1.0425 | $3.12625 | $0.0525 | — | Private |
 | Inkling 2 Mini | `inkling-2-mini` | $0.12 | $0.50 | $0.024 | — | Private |
 | Kimi K2.6 | `kimi-k2-6` | $0.75 | $3.50 | $0.16 | — | Private |
 | Kimi K3 | `kimi-k3` | $3.75 | $18.75 | $0.375 | — | Private |
