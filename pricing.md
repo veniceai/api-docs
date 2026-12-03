@@ -136,6 +136,7 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | MiMo-V2.6-Flash | `xiaomi-mimo-v2-6-flash` | $0.14 | $0.28 | $0.0028 | — | Private |
 | MiniMax M3 Preview | `minimax-m3-preview` | $0.30 | $1.20 | $0.06 | — | Private |
 | MiniMax M3.1 Flash | `minimax-m3-1-flash` | $0.1875 | $0.75 | $0.01875 | — | Private |
+| MiniMax M4 | `minimax-m4` | $1.00 | $3.875 | $0.0625 | — | Anonymized |
 | Mistral Small 3.2 24B Instruct | `mistral-small-3-2-24b-instruct` | $0.075 | $0.20 | — | — | Private |
 | Muse Spark Open | `muse-spark-open` | $1.5625 | $5.3125 | $0.1875 | — | Private |
 | Muse Wonder | `muse-wonder` | $5.00 | $25.00 | $0.25 | — | Anonymized |
