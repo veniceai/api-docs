@@ -535,7 +535,8 @@ function normalizeModel(model, ctx) {
     offline: spec.offline === true,
     deprecation: spec.deprecation ? {
       removesAt: spec.deprecation.removesAt || spec.deprecation.date || null,
-      replacement: spec.deprecation.replacementModelId || null
+      replacement: spec.deprecation.replacementModelId || null,
+      autoRemap: spec.deprecation.autoRemap === true
     } : null,
     traits: (spec.traits || []).filter(Boolean),
     sets: (spec.model_sets || []).filter(Boolean),
