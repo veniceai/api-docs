@@ -3142,9 +3142,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                   isNew(model.created, now) ? 'New' : null
                 ].filter(Boolean).map(item => <span key={item} className="vx-meta-item">{item}</span>)}
                 {model.beta ? <span className="vx-meta-item is-warn" title="Experimental. May change or be removed without notice.">Beta</span> : null}
-                {model.deprecation ? <span className="vx-meta-item is-warn" title="Scheduled for removal. See Deprecations.">Deprecated</span> : null}
               </p>
               <h1 className="vx-h1">{family.name}</h1>
+              <Deprecation model={model} />
               {model.description || family.description ? <p className="vx-description">{model.description || family.description}</p> : null}
 
               {models.length > 1 ? (
@@ -3270,6 +3270,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       endpoint ? `- Endpoint: \`${endpoint.method} ${API}${endpoint.path}\`, OpenAI-compatible with base URL ${API}` : null,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       p.input != null ? `- Price per 1M tokens: ${usd(p.input)} input, ${usd(p.output)} output${p.cacheRead != null ? `, ${usd(p.cacheRead)} cached input` : ''}` : null,
@@ -3814,6 +3815,41 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     return parts.length ? `- Measured on Venice traffic in the 24 hours to ${end} UTC: ${parts.join('; ')}. Live figures, refreshed every 5 minutes: https://metrics.venice.ai/v1/models/${id}.json` : null;
   };
 
+  // When a deprecated model retires, in the words its notice uses.
+  const retiring = d => {
+    const at = Date.parse(d.removesAt);
+    return `retiring ${Number.isFinite(at) ? fmtDate(Math.floor(at / 1000)) : 'soon'}`;
+  };
+
+  // A deprecated model says when it retires and what its requests do then:
+  // go to its replacement, or fail.
+  const Deprecation = ({ model }) => {
+    const d = model.deprecation;
+    if (!d) return null;
+    const page = d.replacementPage;
+    const replacement = page ? <a href={page.path}>{page.name}</a> : d.replacement ? <code>{d.replacement}</code> : null;
+    return (
+      <p className="vxn-deprecation">
+        <Icon name="clock" size={16} />
+        <span>
+          <span className="vxn-deprecation-lead">{`Deprecated, ${retiring(d)}.`}</span>
+          {d.autoRemap && replacement ? <> Requests then go to {replacement}.</> : <> Requests then fail.{replacement ? <> Use {replacement} instead.</> : null}</>}
+        </span>
+      </p>
+    );
+  };
+
+  // An agent builds on whatever model its brief names, so a deprecated
+  // model's brief says when it retires and what to use instead.
+  const deprecationLine = model => {
+    const d = model.deprecation;
+    if (!d) return null;
+    const id = d.replacement ? `\`${d.replacement}\`` : null;
+    const routed = d.autoRemap && id;
+    const docs = d.replacementPage ? `: https://docs.venice.ai${d.replacementPage.path}` : '.';
+    return `- Deprecated, ${retiring(d)}. Requests then ${routed ? `go to ${id}` : 'fail'}${id ? `; use ${routed ? 'it' : id} instead${docs}` : '.'}`;
+  };
+
   const E2eeSummary = ({ model }) => (model.privacy === 'e2ee' ? (
     <ul className="vxn-e2ee">
       <li><Icon name="shieldCheck" size={16} /><span>Prompts are decrypted only inside a verified TEE.</span></li>
@@ -4025,6 +4061,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 : <span className="vxn-meta-item">Open weights</span>) : null}
               {model.uncensored ? <span className="vxn-meta-item">Uncensored</span> : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <E2eeSummary model={model} />
             <div className="vxn-figs">
@@ -4203,6 +4240,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       endpoint ? `- Endpoint: \`${endpoint.method} ${API}${endpoint.path}\`${openai ? `, or the OpenAI-compatible \`${openai.method} ${API}${openai.path}\`` : ''}` : null,
       editor ? `- Edit model ID: \`${editor.id}\`${editEndpoint ? `, on \`${editEndpoint.method} ${API}${editEndpoint.path}\`` : ''}` : null,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
@@ -4428,6 +4466,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 : <span className="vxn-meta-item">Open weights</span>) : null}
               {model.uncensored ? <span className="vxn-meta-item">Uncensored</span> : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <div className="vxn-figs">
               {prices.length ? <Figure value={<>{prices.length > 1 ? <span className="vxn-unit is-lead">from</span> : null}{usd(Math.min(...prices))}</>} label="per image" /> : null}
@@ -4578,6 +4617,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       modes.length > 1
         ? `- Model IDs: ${modes.map(m => `\`${m.id}\` (${m.variantName ? `${m.variantName}, ` : ''}${(VARIANT_LABELS[m.variant] || m.variant).toLowerCase()})`).join(', ')}`
         : `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       `- Flow: \`POST ${API}/video/queue\` returns a \`queue_id\`. Poll \`POST ${API}/video/retrieve\` with the \`model\` and \`queue_id\` until it returns the MP4. When the queue response has a \`download_url\`, retrieve reports \`COMPLETED\` instead and the MP4 is at that URL. \`POST ${API}/video/quote\` prices a job without charging for it.`,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       modes.length > 1 ? `\n## ${model.id}\n` : null,
@@ -4830,6 +4870,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 : <span className="vxn-meta-item">Open weights</span>) : null}
               {model.uncensored ? <span className="vxn-meta-item">Uncensored</span> : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             {figures.length ? <div className="vxn-figs">{figures}</div> : null}
             {modes.length > 1 && named ? [...new Set(modes.map(m => m.variant))].map(mode => (
@@ -4978,6 +5019,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       `- Endpoint: \`POST ${API}/embeddings\`, OpenAI-compatible`,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       `- Price: ${usd(p.input)} per 1M input tokens`,
@@ -5139,6 +5181,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 ? <a className="vxn-meta-item" href={source} target="_blank" rel="noopener noreferrer">Open weights<Icon name="external" size={12} /></a>
                 : <span className="vxn-meta-item">Open weights</span>) : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <div className="vxn-figs">
               {p.input != null ? <Figure value={usd(p.input)} label="per 1M input tokens" /> : null}
@@ -5229,6 +5272,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       a.async
         ? `- Flow: \`POST ${API}/audio/queue\` with the text as \`prompt\` returns a \`queue_id\`; poll \`POST ${API}/audio/retrieve\` with the \`model\` and \`queue_id\` until it returns the audio. \`POST ${API}/audio/quote\` prices a job without charging for it.`
         : `- Endpoint: \`POST ${API}/audio/speech\`, OpenAI-compatible; returns the audio`,
@@ -5344,6 +5388,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 ? <a className="vxn-meta-item" href={source} target="_blank" rel="noopener noreferrer">Open weights<Icon name="external" size={12} /></a>
                 : <span className="vxn-meta-item">Open weights</span>) : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <div className="vxn-figs">
               {p.per1MChars != null ? <Figure value={usd(p.per1MChars)} label="per 1M characters" /> : null}
@@ -5455,6 +5500,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       `- Endpoint: \`POST ${API}/audio/transcriptions\`, OpenAI-compatible, \`multipart/form-data\` with the audio as \`file\``,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       `- Price: ${usd(p.perHour)} per hour of audio (${usd(p.perMinute)} per minute); failed transcriptions are not charged`,
@@ -5561,6 +5607,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 ? <a className="vxn-meta-item" href={source} target="_blank" rel="noopener noreferrer">Open weights<Icon name="external" size={12} /></a>
                 : <span className="vxn-meta-item">Open weights</span>) : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <div className="vxn-figs">
               {p.perHour != null ? <Figure value={usd(p.perHour)} label="per hour of audio" /> : null}
@@ -5749,6 +5796,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       `- Flow: \`POST ${API}${base}/queue\` returns a \`queue_id\`; poll \`POST ${API}${base}/retrieve\` with the \`model\` and \`queue_id\` until it returns the audio. \`POST ${API}${base}/quote\` prices a job without charging for it.`,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       p.kind === 'tiered' ? `- Price by ${a.voiceChanger ? 'source ' : ''}length: ${(p.tiers || []).map(t => `up to ${lengthText(t.upTo)} ${usd(t.usd)}`).join(', ')}`
@@ -5854,6 +5902,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 ? <a className="vxn-meta-item" href={source} target="_blank" rel="noopener noreferrer">Open weights<Icon name="external" size={12} /></a>
                 : <span className="vxn-meta-item">Open weights</span>) : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             {figures.length ? <div className="vxn-figs">{figures}</div> : null}
             <div className="vxn-ctas">

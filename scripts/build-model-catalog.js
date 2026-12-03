@@ -535,7 +535,8 @@ function normalizeModel(model, ctx) {
     offline: spec.offline === true,
     deprecation: spec.deprecation ? {
       removesAt: spec.deprecation.removesAt || spec.deprecation.date || null,
-      replacement: spec.deprecation.replacementModelId || null
+      replacement: spec.deprecation.replacementModelId || null,
+      autoRemap: spec.deprecation.autoRemap === true
     } : null,
     traits: (spec.traits || []).filter(Boolean),
     sets: (spec.model_sets || []).filter(Boolean),
@@ -1216,11 +1217,23 @@ function relatedSummary(slugs, familiesBySlug, modelsById) {
   });
 }
 
+// A deprecated model names its replacement as the replacement's page does,
+// and links to it there.
+function withReplacementPage(model, familiesBySlug, modelsById) {
+  const id = model.deprecation?.replacement;
+  const replacement = id ? modelsById[id] : null;
+  const home = replacement ? familiesBySlug[replacement.family] : null;
+  if (!home) return model;
+  const primary = id === home.primary;
+  const replacementPage = { name: primary ? home.name : replacement.name, path: `/models/${home.slug}${primary ? '' : `?v=${id}`}` };
+  return { ...model, deprecation: { ...model.deprecation, replacementPage } };
+}
+
 // The family data the page passes to <HubMount>, and its snippet renders.
 function pageDataFor(family, variants, related, providers, familiesBySlug, modelsById) {
   return {
     family: compactFamily(family),
-    models: variants.map(stripForPage),
+    models: variants.map(v => stripForPage(withReplacementPage(v, familiesBySlug, modelsById))),
     related: {
       similar: relatedSummary(related.similar, familiesBySlug, modelsById),
       versions: relatedSummary(related.versions, familiesBySlug, modelsById)
