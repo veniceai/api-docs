@@ -3814,6 +3814,30 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     return parts.length ? `- Measured on Venice traffic in the 24 hours to ${end} UTC: ${parts.join('; ')}. Live figures, refreshed every 5 minutes: https://metrics.venice.ai/v1/models/${id}.json` : null;
   };
 
+  // When a deprecated model retires, in the words its notice uses.
+  const retiring = d => {
+    const at = Date.parse(d.removesAt);
+    return `retiring ${Number.isFinite(at) ? fmtDate(Math.floor(at / 1000)) : 'soon'}`;
+  };
+
+  // A deprecated model says when it retires and what its requests do then:
+  // go to its replacement, or fail.
+  const Deprecation = ({ model }) => {
+    const d = model.deprecation;
+    if (!d) return null;
+    const page = d.replacementPage;
+    const replacement = page ? <a href={page.path}>{page.name}</a> : d.replacement ? <code>{d.replacement}</code> : null;
+    return (
+      <p className="vxn-deprecation">
+        <Icon name="clock" size={16} />
+        <span>
+          <span className="vxn-deprecation-lead">{`Deprecated, ${retiring(d)}.`}</span>
+          {d.autoRemap && replacement ? <> Requests then go to {replacement}.</> : <> Requests then fail.{replacement ? <> Use {replacement} instead.</> : null}</>}
+        </span>
+      </p>
+    );
+  };
+
   const E2eeSummary = ({ model }) => (model.privacy === 'e2ee' ? (
     <ul className="vxn-e2ee">
       <li><Icon name="shieldCheck" size={16} /><span>Prompts are decrypted only inside a verified TEE.</span></li>
@@ -4025,6 +4049,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 : <span className="vxn-meta-item">Open weights</span>) : null}
               {model.uncensored ? <span className="vxn-meta-item">Uncensored</span> : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <E2eeSummary model={model} />
             <div className="vxn-figs">
@@ -4428,6 +4453,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 : <span className="vxn-meta-item">Open weights</span>) : null}
               {model.uncensored ? <span className="vxn-meta-item">Uncensored</span> : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <div className="vxn-figs">
               {prices.length ? <Figure value={<>{prices.length > 1 ? <span className="vxn-unit is-lead">from</span> : null}{usd(Math.min(...prices))}</>} label="per image" /> : null}
@@ -4830,6 +4856,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 : <span className="vxn-meta-item">Open weights</span>) : null}
               {model.uncensored ? <span className="vxn-meta-item">Uncensored</span> : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             {figures.length ? <div className="vxn-figs">{figures}</div> : null}
             {modes.length > 1 && named ? [...new Set(modes.map(m => m.variant))].map(mode => (
@@ -5139,6 +5166,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 ? <a className="vxn-meta-item" href={source} target="_blank" rel="noopener noreferrer">Open weights<Icon name="external" size={12} /></a>
                 : <span className="vxn-meta-item">Open weights</span>) : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <div className="vxn-figs">
               {p.input != null ? <Figure value={usd(p.input)} label="per 1M input tokens" /> : null}
@@ -5344,6 +5372,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 ? <a className="vxn-meta-item" href={source} target="_blank" rel="noopener noreferrer">Open weights<Icon name="external" size={12} /></a>
                 : <span className="vxn-meta-item">Open weights</span>) : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <div className="vxn-figs">
               {p.per1MChars != null ? <Figure value={usd(p.per1MChars)} label="per 1M characters" /> : null}
@@ -5561,6 +5590,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 ? <a className="vxn-meta-item" href={source} target="_blank" rel="noopener noreferrer">Open weights<Icon name="external" size={12} /></a>
                 : <span className="vxn-meta-item">Open weights</span>) : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             <div className="vxn-figs">
               {p.perHour != null ? <Figure value={usd(p.perHour)} label="per hour of audio" /> : null}
@@ -5854,6 +5884,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                 ? <a className="vxn-meta-item" href={source} target="_blank" rel="noopener noreferrer">Open weights<Icon name="external" size={12} /></a>
                 : <span className="vxn-meta-item">Open weights</span>) : null}
             </div>
+            <Deprecation model={model} />
             {model.description || family.description ? <p className="vxn-desc">{model.description || family.description}</p> : null}
             {figures.length ? <div className="vxn-figs">{figures}</div> : null}
             <div className="vxn-ctas">
