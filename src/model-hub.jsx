@@ -3270,6 +3270,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       endpoint ? `- Endpoint: \`${endpoint.method} ${API}${endpoint.path}\`, OpenAI-compatible with base URL ${API}` : null,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       p.input != null ? `- Price per 1M tokens: ${usd(p.input)} input, ${usd(p.output)} output${p.cacheRead != null ? `, ${usd(p.cacheRead)} cached input` : ''}` : null,
@@ -3838,6 +3839,17 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
     );
   };
 
+  // An agent builds on whatever model its brief names, so a deprecated
+  // model's brief says when it retires and what to use instead.
+  const deprecationLine = model => {
+    const d = model.deprecation;
+    if (!d) return null;
+    const id = d.replacement ? `\`${d.replacement}\`` : null;
+    const routed = d.autoRemap && id;
+    const docs = d.replacementPage ? `: https://docs.venice.ai${d.replacementPage.path}` : '.';
+    return `- Deprecated, ${retiring(d)}. Requests then ${routed ? `go to ${id}` : 'fail'}${id ? `; use ${routed ? 'it' : id} instead${docs}` : '.'}`;
+  };
+
   const E2eeSummary = ({ model }) => (model.privacy === 'e2ee' ? (
     <ul className="vxn-e2ee">
       <li><Icon name="shieldCheck" size={16} /><span>Prompts are decrypted only inside a verified TEE.</span></li>
@@ -4228,6 +4240,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       endpoint ? `- Endpoint: \`${endpoint.method} ${API}${endpoint.path}\`${openai ? `, or the OpenAI-compatible \`${openai.method} ${API}${openai.path}\`` : ''}` : null,
       editor ? `- Edit model ID: \`${editor.id}\`${editEndpoint ? `, on \`${editEndpoint.method} ${API}${editEndpoint.path}\`` : ''}` : null,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
@@ -4604,6 +4617,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       modes.length > 1
         ? `- Model IDs: ${modes.map(m => `\`${m.id}\` (${m.variantName ? `${m.variantName}, ` : ''}${(VARIANT_LABELS[m.variant] || m.variant).toLowerCase()})`).join(', ')}`
         : `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       `- Flow: \`POST ${API}/video/queue\` returns a \`queue_id\`. Poll \`POST ${API}/video/retrieve\` with the \`model\` and \`queue_id\` until it returns the MP4. When the queue response has a \`download_url\`, retrieve reports \`COMPLETED\` instead and the MP4 is at that URL. \`POST ${API}/video/quote\` prices a job without charging for it.`,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       modes.length > 1 ? `\n## ${model.id}\n` : null,
@@ -5005,6 +5019,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       `- Endpoint: \`POST ${API}/embeddings\`, OpenAI-compatible`,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       `- Price: ${usd(p.input)} per 1M input tokens`,
@@ -5257,6 +5272,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       a.async
         ? `- Flow: \`POST ${API}/audio/queue\` with the text as \`prompt\` returns a \`queue_id\`; poll \`POST ${API}/audio/retrieve\` with the \`model\` and \`queue_id\` until it returns the audio. \`POST ${API}/audio/quote\` prices a job without charging for it.`
         : `- Endpoint: \`POST ${API}/audio/speech\`, OpenAI-compatible; returns the audio`,
@@ -5484,6 +5500,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       `- Endpoint: \`POST ${API}/audio/transcriptions\`, OpenAI-compatible, \`multipart/form-data\` with the audio as \`file\``,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       `- Price: ${usd(p.perHour)} per hour of audio (${usd(p.perMinute)} per minute); failed transcriptions are not charged`,
@@ -5779,6 +5796,7 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
       `# ${family.name} on the Venice API`,
       '',
       `- Model ID: \`${model.id}\``,
+      deprecationLine(model),
       `- Flow: \`POST ${API}${base}/queue\` returns a \`queue_id\`; poll \`POST ${API}${base}/retrieve\` with the \`model\` and \`queue_id\` until it returns the audio. \`POST ${API}${base}/quote\` prices a job without charging for it.`,
       '- Auth: `Authorization: Bearer $VENICE_API_KEY`, with a key from https://venice.ai/settings/api',
       p.kind === 'tiered' ? `- Price by ${a.voiceChanger ? 'source ' : ''}length: ${(p.tiers || []).map(t => `up to ${lengthText(t.upTo)} ${usd(t.usd)}`).join(', ')}`
