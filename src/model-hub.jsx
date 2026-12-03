@@ -3142,9 +3142,9 @@ export const createModelHub = ({ h: createElement, Fragment: __Fragment, useStat
                   isNew(model.created, now) ? 'New' : null
                 ].filter(Boolean).map(item => <span key={item} className="vx-meta-item">{item}</span>)}
                 {model.beta ? <span className="vx-meta-item is-warn" title="Experimental. May change or be removed without notice.">Beta</span> : null}
-                {model.deprecation ? <span className="vx-meta-item is-warn" title="Scheduled for removal. See Deprecations.">Deprecated</span> : null}
               </p>
               <h1 className="vx-h1">{family.name}</h1>
+              <Deprecation model={model} />
               {model.description || family.description ? <p className="vx-description">{model.description || family.description}</p> : null}
 
               {models.length > 1 ? (
