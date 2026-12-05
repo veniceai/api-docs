@@ -6,7 +6,7 @@
 
 - **Base URL:** `https://api.venice.ai/api/v1`
 - **Auth:** `Authorization: Bearer $VENICE_API_KEY`, using the key's value, not the variable name (or x402 USDC wallet auth — no key needed)
-- **OpenAI-compatible:** Anthropic-style SDKs are not used here; use the OpenAI SDK with a custom `base_url`, or plain HTTP
+- **OpenAI-compatible:** use the OpenAI SDK with a custom `base_url`, or plain HTTP. Anthropic clients and SDKs can call `POST /messages` (Anthropic's Messages API, beta) with `https://api.venice.ai/api` as their base URL
 - **Docs index:** https://docs.venice.ai/llms.txt · **Everything in one file:** https://docs.venice.ai/llms-full.txt
 - **Any docs page as Markdown:** append `.md` to its URL
 - **OpenAPI spec:** https://docs.venice.ai/swagger.yaml
