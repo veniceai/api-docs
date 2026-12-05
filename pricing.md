@@ -491,11 +491,11 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | Grok Imagine | `grok-imagine-text-to-video-private` | Text to video | $0.0633 to $0.0886 | Private |
 | Grok Imagine | `grok-imagine-image-to-video-private` | Image to video | $0.0633 to $0.0886 | Private |
 | Grok Imagine | `grok-imagine-video-to-video-private` | Video edit | Priced by source | Private |
-| Grok Imagine 1.5 | `grok-imagine-1-5-text-to-video-private` | Text to video | $0.0692 to $0.2157 | Private |
-| Grok Imagine 1.5 | `grok-imagine-1-5-image-to-video-private` | Image to video | $0.07 to $0.2171 | Private |
+| Grok Imagine 1.5 | `grok-imagine-1-5-text-to-video-private` | Text to video | $0.06 to $0.1869 | Private |
+| Grok Imagine 1.5 | `grok-imagine-1-5-image-to-video-private` | Image to video | $0.0612 to $0.1883 | Private |
 | Grok Imagine 1.5 Lite | `grok-imagine-1-5-lite-text-to-video` | Text to video | $0.024 to $0.168 | Private |
 | Grok Imagine 1.5 Lite | `grok-imagine-1-5-lite-image-to-video` | Image to video | $0.0256 to $0.17 | Private |
-| Grok Imagine 1.5 R2V | `grok-imagine-1-5-reference-to-video-private` | Reference to video | $0.07 to $0.1225 | Private |
+| Grok Imagine 1.5 R2V | `grok-imagine-1-5-reference-to-video-private` | Reference to video | $0.0612 to $0.106 | Private |
 | Grok Imagine R2V | `grok-imagine-reference-to-video-private` | Reference to video | $0.0633 to $0.0888 | Private |
 | HappyHorse 1.0 | `happyhorse-1-0-text-to-video` | Text to video | $0.154 to $0.264 | Anonymized |
 | HappyHorse 1.0 | `happyhorse-1-0-image-to-video` | Image to video | $0.154 to $0.264 | Anonymized |
@@ -549,24 +549,24 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | LTX Video 2.5 Fast | `ltx-2-5-fast-image-to-video` | Image to video | $0.0989 to $0.33 | Anonymized |
 | LTX Video 2.5 Pro | `ltx-2-5-pro-text-to-video` | Text to video | $0.132 to $0.187 | Anonymized |
 | LTX Video 2.5 Pro | `ltx-2-5-pro-image-to-video` | Image to video | $0.132 to $0.187 | Anonymized |
-| MiniMax H3 | `minimax-h3-text-to-video` | Text to video | $0.0753 to $0.122 | Anonymized |
-| MiniMax H3 | `minimax-h3-image-to-video` | Image to video | $0.0753 to $0.122 | Anonymized |
+| MiniMax H3 | `minimax-h3-text-to-video` | Text to video | $0.0653 to $0.1057 | Anonymized |
+| MiniMax H3 | `minimax-h3-image-to-video` | Image to video | $0.0653 to $0.1057 | Anonymized |
 | MiniMax H3 Chili | `minimax-h3-chili-text-to-video` | Text to video | $0.0347 | Anonymized |
 | MiniMax H3 Chili | `minimax-h3-chili-image-to-video` | Image to video | $0.0394 | Anonymized |
 | MiniMax H3 Chili R2V | `minimax-h3-chili-reference-to-video` | Reference to video | $0.0483 | Anonymized |
-| MiniMax H3 Enhanced | `minimax-h3-enhanced-text-to-video` | Text to video | $0.0753 to $0.122 | Anonymized |
+| MiniMax H3 Enhanced | `minimax-h3-enhanced-text-to-video` | Text to video | $0.0653 to $0.1057 | Anonymized |
 | MiniMax H3 Hyper | `minimax-h3-hyper-text-to-video` | Text to video | $0.0305 | Anonymized |
 | MiniMax H3 Hyper | `minimax-h3-hyper-image-to-video` | Image to video | $0.0342 | Anonymized |
 | MiniMax H3 Hyper R2V | `minimax-h3-hyper-reference-to-video` | Reference to video | $0.0593 | Anonymized |
-| MiniMax H3 Max | `minimax-h3-max-text-to-video` | Text to video | $0.045 to $0.144 | Private |
-| MiniMax H3 Max | `minimax-h3-max-image-to-video` | Image to video | $0.045 to $0.144 | Private |
-| MiniMax H3 Max Multi-Angle | `minimax-h3-max-multi-angle` | Multi-angle | $0.045 to $0.144 | Private |
-| MiniMax H3 Max R2V | `minimax-h3-max-reference-to-video` | Reference to video | $0.045 to $0.144 | Private |
+| MiniMax H3 Max | `minimax-h3-max-text-to-video` | Text to video | $0.0391 to $0.1247 | Private |
+| MiniMax H3 Max | `minimax-h3-max-image-to-video` | Image to video | $0.0391 to $0.1247 | Private |
+| MiniMax H3 Max Multi-Angle | `minimax-h3-max-multi-angle` | Multi-angle | $0.0391 to $0.1247 | Private |
+| MiniMax H3 Max R2V | `minimax-h3-max-reference-to-video` | Reference to video | $0.0391 to $0.1247 | Private |
 | MiniMax H3 Max Recast | `minimax-h3-max-recast` | Video edit | Priced by source | Private |
-| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-text-to-video` | Text to video | $0.0225 to $0.072 | Private |
-| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-image-to-video` | Image to video | $0.0225 to $0.072 | Private |
-| MiniMax H3 R2V | `minimax-h3-reference-to-video` | Reference to video | $0.0753 to $0.122 | Anonymized |
-| MiniMax H3 R2V Enhanced | `minimax-h3-enhanced-reference-to-video` | Reference to video | $0.0753 to $0.122 | Anonymized |
+| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-text-to-video` | Text to video | $0.02 to $0.0623 | Private |
+| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-image-to-video` | Image to video | $0.02 to $0.0623 | Private |
+| MiniMax H3 R2V | `minimax-h3-reference-to-video` | Reference to video | $0.0653 to $0.1057 | Anonymized |
+| MiniMax H3 R2V Enhanced | `minimax-h3-enhanced-reference-to-video` | Reference to video | $0.0653 to $0.1057 | Anonymized |
 | Ovi | `ovi-image-to-video` | Image to video | $0.044 | Private |
 | PixVerse C1 | `pixverse-c1-text-to-video` | Text to video | $0.0333 to $0.132 | Anonymized |
 | PixVerse C1 | `pixverse-c1-image-to-video` | Image to video | $0.0333 to $0.132 | Anonymized |
@@ -587,14 +587,14 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | Seedance 2.0 Mini | `seedance-2-0-mini-image-to-video-basic` | Image to video | $0.042 to $0.0946 | Anonymized |
 | Seedance 2.0 Mini R2V | `seedance-2-0-mini-reference-to-video-basic` | Reference to video | $0.044 to $0.0948 | Anonymized |
 | Seedance 2.0 R2V | `seedance-2-0-reference-to-video-basic` | Reference to video | $0.0879 to $0.9783 | Anonymized |
-| Seedance 2.5 | `seedance-2-5-text-to-video-basic` | Text to video | $0.1008 to $0.8567 | Anonymized |
-| Seedance 2.5 | `seedance-2-5-image-to-video-basic` | Image to video | $0.0963 to $0.8567 | Anonymized |
+| Seedance 2.5 | `seedance-2-5-text-to-video-basic` | Text to video | $0.0873 to $0.7424 | Anonymized |
+| Seedance 2.5 | `seedance-2-5-image-to-video-basic` | Image to video | $0.0834 to $0.7423 | Anonymized |
 | Seedance 2.5 Edit | `seedance-2-5-edit-video-basic` | Video edit | Quote per job | Anonymized |
-| Seedance 2.5 Flash | `seedance-2-5-flash-text-to-video-basic` | Text to video | $0.0659 to $0.1424 | Anonymized |
-| Seedance 2.5 Flash | `seedance-2-5-flash-image-to-video-basic` | Image to video | $0.063 to $0.1418 | Anonymized |
+| Seedance 2.5 Flash | `seedance-2-5-flash-text-to-video-basic` | Text to video | $0.0571 to $0.1235 | Anonymized |
+| Seedance 2.5 Flash | `seedance-2-5-flash-image-to-video-basic` | Image to video | $0.0546 to $0.1229 | Anonymized |
 | Seedance 2.5 Flash Edit | `seedance-2-5-flash-edit-video-basic` | Video edit | Quote per job | Anonymized |
-| Seedance 2.5 Flash R2V | `seedance-2-5-flash-reference-to-video-basic` | Reference to video | $0.0659 to $0.1424 | Anonymized |
-| Seedance 2.5 R2V | `seedance-2-5-reference-to-video-basic` | Reference to video | $0.1008 to $0.8567 | Anonymized |
+| Seedance 2.5 Flash R2V | `seedance-2-5-flash-reference-to-video-basic` | Reference to video | $0.0571 to $0.1235 | Anonymized |
+| Seedance 2.5 R2V | `seedance-2-5-reference-to-video-basic` | Reference to video | $0.0873 to $0.7424 | Anonymized |
 | Topaz Video Astra | `topaz-video-astra` | Upscale | Priced by source | Anonymized |
 | Topaz Video Colorize | `topaz-video-colorize` | Enhance | Priced by source | Anonymized |
 | Topaz Video Deblur | `topaz-video-deblur` | Enhance | Priced by source | Anonymized |
@@ -617,24 +617,24 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | Wan 2.6 | `wan-2.6-text-to-video` | Text to video | $0.11 to $0.1653 | Anonymized |
 | Wan 2.6 | `wan-2.6-image-to-video` | Image to video | $0.11 to $0.1653 | Anonymized |
 | Wan 2.6 Flash | `wan-2.6-flash-image-to-video` | Image to video | $0.0553 to $0.0827 | Anonymized |
-| Wan 2.7 | `wan-2-7-text-to-video` | Text to video | $0.0827 to $0.1047 | Anonymized |
-| Wan 2.7 | `wan-2-7-image-to-video` | Image to video | $0.0827 to $0.1047 | Anonymized |
+| Wan 2.7 | `wan-2-7-text-to-video` | Text to video | $0.072 to $0.0907 | Anonymized |
+| Wan 2.7 | `wan-2-7-image-to-video` | Image to video | $0.072 to $0.0907 | Anonymized |
 | Wan 2.7 Edit | `wan-2-7-video-to-video` | Video edit | Priced by source | Anonymized |
-| Wan 2.7 Enhanced | `wan-2-7-enhanced-text-to-video` | Text to video | $0.1073 to $0.1653 | Anonymized |
-| Wan 2.7 Enhanced | `wan-2-7-enhanced-image-to-video` | Image to video | $0.1073 to $0.1653 | Anonymized |
-| Wan 2.7 Reference | `wan-2-7-reference-to-video` | Reference to video | $0.0825 to $0.1045 | Anonymized |
-| Wan 3.0 | `wan-3-0-text-to-video` | Text to video | $0.0488 to $0.195 | Anonymized |
-| Wan 3.0 | `wan-3-0-image-to-video` | Image to video | $0.0488 to $0.195 | Anonymized |
-| Wan 3.0 Prime | `wan-3-0-prime-text-to-video` | Text to video | $0.066 to $0.2732 | Anonymized |
-| Wan 3.0 Prime | `wan-3-0-prime-image-to-video` | Image to video | $0.066 to $0.2732 | Anonymized |
+| Wan 2.7 Enhanced | `wan-2-7-enhanced-text-to-video` | Text to video | $0.0927 to $0.1433 | Anonymized |
+| Wan 2.7 Enhanced | `wan-2-7-enhanced-image-to-video` | Image to video | $0.0927 to $0.1433 | Anonymized |
+| Wan 2.7 Reference | `wan-2-7-reference-to-video` | Reference to video | $0.072 to $0.0905 | Anonymized |
+| Wan 3.0 | `wan-3-0-text-to-video` | Text to video | $0.042 to $0.1692 | Anonymized |
+| Wan 3.0 | `wan-3-0-image-to-video` | Image to video | $0.042 to $0.1692 | Anonymized |
+| Wan 3.0 Prime | `wan-3-0-prime-text-to-video` | Text to video | $0.0573 to $0.2367 | Anonymized |
+| Wan 3.0 Prime | `wan-3-0-prime-image-to-video` | Image to video | $0.0573 to $0.2367 | Anonymized |
 | Wan 3.0 Prime Pro | `wan-3-0-prime-pro-text-to-video` | Text to video | $0.4733 to $0.5407 | Anonymized |
 | Wan 3.0 Prime Pro | `wan-3-0-prime-pro-image-to-video` | Image to video | $0.4733 to $0.5407 | Anonymized |
 | Wan 3.0 Prime Pro Reference | `wan-3-0-prime-pro-reference-to-video` | Reference to video | $0.4733 to $0.5407 | Anonymized |
-| Wan 3.0 Prime Reference | `wan-3-0-prime-reference-to-video` | Reference to video | $0.066 to $0.2732 | Anonymized |
+| Wan 3.0 Prime Reference | `wan-3-0-prime-reference-to-video` | Reference to video | $0.0573 to $0.2367 | Anonymized |
 | Wan 3.0 Pro | `wan-3-0-pro-text-to-video` | Text to video | $0.338 to $0.4227 | Anonymized |
 | Wan 3.0 Pro | `wan-3-0-pro-image-to-video` | Image to video | $0.338 to $0.4227 | Anonymized |
 | Wan 3.0 Pro Reference | `wan-3-0-pro-reference-to-video` | Reference to video | $0.338 to $0.4227 | Anonymized |
-| Wan 3.0 Reference | `wan-3-0-reference-to-video` | Reference to video | $0.0488 to $0.195 | Anonymized |
+| Wan 3.0 Reference | `wan-3-0-reference-to-video` | Reference to video | $0.042 to $0.1692 | Anonymized |
 
 ## Web search and tools
 
