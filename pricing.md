@@ -36,11 +36,12 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Aion 3.0 Mini | `aion-labs-aion-3-0-mini` | $0.875 | $1.75 | $0.225 | — | Anonymized |
 | Aion 3.5 | `aion-labs-aion-3-5` | $3.75 | $7.50 | $0.9375 | — | Anonymized |
 | Aion 3.5 Mini | `aion-labs-aion-3-5-mini` | $0.875 | $1.75 | $0.225 | — | Anonymized |
+| Amazon Ergo 1.0 | `amazon-ergo-1-0` | $1.00 | $3.00 | $0.03 | — | Private |
 | Claude Fable 5 | `claude-fable-5` | $10.00 | $50.00 | $1.00 | $12.50 | Anonymized |
 | Claude Fable 5.1 | `claude-fable-5-1` | $10.00 | $50.00 | $0.25 | $12.50 | Anonymized |
 | Claude Fable 5.2 | `claude-fable-5-2` | $8.00 | $40.00 | $0.20 | $10.00 | Anonymized |
 | Claude Haiku 5.5 | `claude-haiku-5-5` | $0.10 | $0.50 | $0.01 | $0.125 | Anonymized |
-| Claude Opus 4.5 | `claude-opus-4-5` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
+| Claude Opus 4.5 (Retiring) | `claude-opus-4-5` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
 | Claude Opus 4.6 | `claude-opus-4-6` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
 | Claude Opus 4.7 | `claude-opus-4-7` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
 | Claude Opus 4.8 | `claude-opus-4-8` | $5.00 | $25.00 | $0.50 | $6.25 | Anonymized |
@@ -53,11 +54,11 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | $2.00 | $10.00 | $0.10 | $2.50 | Anonymized |
 | DeepSeek V3.2 | `deepseek-v3.2` | $0.26 | $0.38 | $0.13 | — | Private |
 | DeepSeek V4 Flash 0423 | `deepseek-v4-flash` | $0.138 | $0.275 | $0.028 | — | Private |
-| DeepSeek V4 Flash 0731 | `deepseek-v4-flash-0731` | $0.13 | $0.26 | $0.028 | — | Private |
+| DeepSeek V4 Flash 0731 (Retiring) | `deepseek-v4-flash-0731` | $0.13 | $0.26 | $0.028 | — | Private |
 | DeepSeek V4 Flash 0731 Fast | `deepseek-v4-flash-0731-fast` | $0.35 | $0.70 | $0.0875 | — | Private |
 | DeepSeek V4 Pro | `deepseek-v4-pro` | $1.65 | $3.301 | $0.33 | — | Private |
 | DeepSeek V4 Pro 0813 | `deepseek-v4-pro-0813` | $1.65 | $4.95 | $0.165 | — | Private |
-| DeepSeek V4.1 Flash | `deepseek-v4-1-flash` | $0.30 | $1.20 | $0.0075 | — | Private |
+| DeepSeek V4.1 Flash (Retiring) | `deepseek-v4-1-flash` | $0.30 | $1.20 | $0.0075 | — | Private |
 | DeepSeek v4.1 Flash (1017) | `deepseek-v4-1-flash-1017` | $0.30 | $1.20 | $0.0075 | — | Private |
 | DeepSeek V4.1 Flash 1017 | `e2ee-deepseek-v4-1-flash-1017` | $0.30 | $1.20 | $0.006 | — | E2EE |
 | DeepSeek V4.1 Flash 1017 Abliterated | `e2ee-deepseek-v4-1-flash-1017-abliterated` | $0.375 | $1.50 | $0.0075 | — | E2EE |
@@ -71,19 +72,15 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Gemini 3.6 Flash | `gemini-3-6-flash` | $0.9375 | $4.6875 | $0.09375 | — | Anonymized |
 | Gemini 3.7 Flash | `gemini-3-7-flash` | $0.9375 | $4.6875 | $0.09375 | — | Anonymized |
 | Gemini 3.8 Flash | `gemini-3-8-flash` | $0.9375 | $4.6875 | $0.09375 | — | Anonymized |
-| Gemini 4 Argon | `gemini-4-argon` | $2.50 | $12.50 | $0.125 | — | Anonymized |
-| Gemini 4 Carbon | `gemini-4-carbon` | $2.50 | $12.50 | $0.125 | — | Anonymized |
+| Gemini 4 Argon | `gemini-4-argon` | $5.00 | $25.00 | $0.25 | — | Anonymized |
+| Gemini 4 Carbon | `gemini-4-carbon` | $5.00 | $25.00 | $0.25 | — | Anonymized |
 | Gemini 4 Hydrogen | `gemini-4-hydrogen` | $1.875 | $9.375 | $0.09375 | — | Anonymized |
 | Gemini 4 Neon | `gemini-4-neon` | $3.75 | $18.75 | $0.1875 | — | Anonymized |
 | Gemma 4 26B A4B Uncensored | `e2ee-gemma-4-26b-a4b-uncensored-p` | $0.19 | $0.88 | — | — | E2EE |
-| Gemma 4 Uncensored (Retiring) | `gemma-4-uncensored` | $0.1625 | $0.50 | — | — | Private |
 | GLM 4.6 | `zai-org-glm-4.6` | $0.43 | $1.75 | $0.08 | — | Private |
 | GLM 4.7 | `zai-org-glm-4.7` | $0.40 | $1.75 | $0.08 | — | Private |
 | GLM 4.7 Flash Heretic | `olafangensan-glm-4.7-flash-heretic` | $0.07 | $0.40 | $0.035 | — | Private |
-| GLM 5 (Retiring) | `zai-org-glm-5` | $1.00 | $3.20 | $0.20 | — | Private |
 | GLM 5 Turbo | `z-ai-glm-5-turbo` | $1.20 | $4.00 | $0.24 | — | Anonymized |
-| GLM 5.1 (Retiring) | `zai-org-glm-5-1` | $1.33 | $4.18 | $0.247 | — | Private |
-| GLM 5.2 | `e2ee-glm-5-2-p` | $1.75 | $5.75 | $0.30 | — | E2EE |
 | GLM 5.2 | `zai-org-glm-5-2` | $1.40 | $4.40 | $0.26 | — | Private |
 | GLM 5.3 | `e2ee-glm-5-3-p` | $1.75 | $5.50 | $0.325 | — | E2EE |
 | GLM 5.3 | `z-ai-glm-5-3` | $1.75 | $5.50 | $0.325 | — | Private |
@@ -94,11 +91,10 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Google Gemma 3 27B Instruct | `google-gemma-3-27b-it` | $0.12 | $0.20 | — | — | Private |
 | Google Gemma 4 26B A4B Instruct | `google-gemma-4-26b-a4b-it` | $0.13 | $0.40 | $0.05 | — | Private |
 | Google Gemma 4 31B Instruct | `google-gemma-4-31b-it` | $0.12 | $0.36 | $0.05 | — | Private |
-| GPT OSS 120B | `e2ee-gpt-oss-120b-p` | $0.13 | $0.65 | — | — | E2EE |
-| GPT-4o | `openai-gpt-4o-2024-11-20` | $2.50 | $10.00 | $1.25 | — | Anonymized |
-| GPT-4o Mini | `openai-gpt-4o-mini-2024-07-18` | $0.15 | $0.60 | $0.075 | — | Anonymized |
+| GPT-4o (Retiring) | `openai-gpt-4o-2024-11-20` | $2.50 | $10.00 | $1.25 | — | Anonymized |
+| GPT-4o Mini (Retiring) | `openai-gpt-4o-mini-2024-07-18` | $0.15 | $0.60 | $0.075 | — | Anonymized |
 | GPT-5.2 | `openai-gpt-52` | $1.75 | $14.00 | $0.175 | — | Anonymized |
-| GPT-5.3 Codex | `openai-gpt-53-codex` | $1.75 | $14.00 | $0.175 | — | Anonymized |
+| GPT-5.3 Codex (Retiring) | `openai-gpt-53-codex` | $1.75 | $14.00 | $0.175 | — | Anonymized |
 | GPT-5.4 | `openai-gpt-54` | $2.50 | $15.00 | $0.25 | — | Anonymized |
 | GPT-5.4 Mini | `openai-gpt-54-mini` | $0.75 | $4.50 | $0.075 | — | Anonymized |
 | GPT-5.4 Pro | `openai-gpt-54-pro` | $30.00 | $180.00 | — | — | Anonymized |
@@ -106,8 +102,8 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | GPT-5.5 Pro | `openai-gpt-55-pro` | $30.00 | $180.00 | — | — | Anonymized |
 | GPT-5.6 Luna | `openai-gpt-56-luna` | $0.20 | $1.20 | $0.02 | $0.25 | Anonymized |
 | GPT-5.6 Luna Pro | `openai-gpt-56-luna-pro` | $0.20 | $1.20 | $0.02 | $0.25 | Anonymized |
-| GPT-5.6 Sol | `openai-gpt-56-sol` | $4.00 | $20.00 | $0.40 | $5.00 | Anonymized |
-| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | $4.00 | $20.00 | $0.40 | $5.00 | Anonymized |
+| GPT-5.6 Sol | `openai-gpt-56-sol` | $5.00 | $30.00 | $0.50 | $6.25 | Anonymized |
+| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | $5.00 | $30.00 | $0.50 | $6.25 | Anonymized |
 | GPT-5.6 Terra | `openai-gpt-56-terra` | $2.00 | $12.00 | $0.20 | $2.50 | Anonymized |
 | GPT-5.6 Terra Pro | `openai-gpt-56-terra-pro` | $2.00 | $12.00 | $0.20 | $2.50 | Anonymized |
 | GPT-6 Astra | `openai-gpt-6-astra` | $10.00 | $50.00 | $1.00 | $12.50 | Anonymized |
@@ -128,11 +124,8 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Grok 4.6 | `grok-4-6` | $2.27 | $6.80 | $0.57 | — | Private |
 | Grok 4.7 | `grok-4-7` | $2.27 | $6.80 | $0.57 | — | Private |
 | Hy4 | `hy4` | $1.0425 | $3.12625 | $0.0525 | — | Private |
-| Hy4 Preview (Retiring) | `hy4-preview` | $1.0425 | $3.12625 | $0.0525 | — | Private |
 | Inkling 2 Mini | `inkling-2-mini` | $0.12 | $0.50 | $0.024 | — | Private |
 | Kimi K2.6 | `kimi-k2-6` | $0.75 | $3.50 | $0.16 | — | Private |
-| Kimi K2.7 Code (Retiring) | `kimi-k2-7-code` | $0.75 | $3.50 | $0.16 | — | Private |
-| Kimi K3 | `e2ee-kimi-k3-p` | $3.75 | $18.75 | $0.375 | — | E2EE |
 | Kimi K3 | `kimi-k3` | $3.75 | $18.75 | $0.375 | — | Private |
 | Kimi K3 Fast | `kimi-k3-fast-api` | $4.50 | $22.50 | $0.45 | — | Private |
 | Kimi K3.1 Pro | `e2ee-kimi-k3-1-pro-p` | $2.50 | $12.50 | $0.25 | — | E2EE |
@@ -140,23 +133,19 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Kimi K3.1 Pro Highspeed | `kimi-k3-1-pro-highspeed` | $5.00 | $25.00 | $0.375 | — | Anonymized |
 | Llama 3.2 3B | `llama-3.2-3b` | $0.15 | $0.60 | — | — | Private |
 | Llama 3.3 70B | `llama-3.3-70b` | $0.70 | $2.80 | — | — | Private |
-| MiMo-V2.5 | `xiaomi-mimo-v2-5` | $0.40 | $2.00 | $0.08 | — | Private |
 | MiMo-V2.6-Flash | `xiaomi-mimo-v2-6-flash` | $0.14 | $0.28 | $0.0028 | — | Private |
-| MiniMax M2.5 | `minimax-m25` | $0.27 | $0.95 | $0.03 | — | Private |
-| MiniMax M2.7 | `minimax-m27` | $0.375 | $1.50 | $0.06875 | — | Private |
 | MiniMax M3 Preview | `minimax-m3-preview` | $0.30 | $1.20 | $0.06 | — | Private |
 | MiniMax M3.1 Flash | `minimax-m3-1-flash` | $0.1875 | $0.75 | $0.01875 | — | Private |
+| MiniMax M4 | `minimax-m4` | $1.00 | $3.875 | $0.0625 | — | Anonymized |
 | Mistral Small 3.2 24B Instruct | `mistral-small-3-2-24b-instruct` | $0.075 | $0.20 | — | — | Private |
 | Muse Spark Open | `muse-spark-open` | $1.5625 | $5.3125 | $0.1875 | — | Private |
 | Muse Wonder | `muse-wonder` | $5.00 | $25.00 | $0.25 | — | Anonymized |
-| NVIDIA Nemotron 3 Nano 30B | `nvidia-nemotron-3-nano-30b-a3b` | $0.075 | $0.30 | — | — | Private |
-| NVIDIA Nemotron 3 Ultra | `nvidia-nemotron-3-ultra-550b-a55b` | $0.50 | $2.20 | $0.10 | — | Private |
+| NVIDIA Nemotron 3 Ultra (Retiring) | `nvidia-nemotron-3-ultra-550b-a55b` | $0.50 | $2.20 | $0.10 | — | Private |
+| NVIDIA Nemotron 3.5 Lightning 30B | `nvidia-nemotron-3-5-lightning-30b-a3b` | $0.075 | $0.30 | — | — | Private |
 | NVIDIA Nemotron 3.5 Super VL 120B | `nvidia-nemotron-3-5-super-vl-120b-a12b` | $0.20 | $0.50 | $0.04 | — | Private |
 | OpenAI GPT OSS 120B | `openai-gpt-oss-120b` | $0.07 | $0.30 | — | — | Private |
-| Pareto (Beta) (Retiring) | `pareto` | $1.00 | $4.00 | $0.0375 | — | Anonymized |
 | Qwen 2.5 7B | `e2ee-qwen-2-5-7b-p` | $0.05 | $0.13 | — | — | E2EE |
 | Qwen 3 235B A22B Instruct 2507 | `qwen3-235b-a22b-instruct-2507` | $0.15 | $0.75 | — | — | Private |
-| Qwen 3 235B A22B Thinking 2507 | `qwen3-235b-a22b-thinking-2507` | $0.45 | $3.50 | — | — | Private |
 | Qwen 3 Coder 480B Turbo | `qwen3-coder-480b-a35b-instruct-turbo` | $0.35 | $1.50 | $0.04 | — | Private |
 | Qwen 3 Next 80b | `qwen3-next-80b` | $0.35 | $1.90 | — | — | Private |
 | Qwen 3.5 35B A3B | `qwen3-5-35b-a3b` | $0.15 | $1.00 | $0.05 | — | Private |
@@ -172,6 +161,7 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 | Qwen 3.8 27B (Beta) | `qwen-3-8-27b` | $0.45 | $3.20 | — | — | Private |
 | Qwen 3.8 Flash | `qwen-3-8-flash` | $0.14 | $0.49 | $0.014 | — | Anonymized |
 | Qwen 3.8 Max | `qwen-3-8-max` | $2.50 | $7.50 | $0.3125 | $3.125 | Anonymized |
+| Qwen 4 35B A3B (Beta) | `qwen-4-35b-a3b` | $0.04 | $0.30 | — | — | Private |
 | Qwen 4 Max | `qwen-4-max` | $1.875 | $5.625 | $0.09375 | — | Private |
 | Qwen3 VL 235B | `qwen3-vl-235b-a22b` | $0.21 | $1.90 | $0.10 | — | Private |
 | Qwen3 VL 30B A3B | `e2ee-qwen3-vl-30b-a3b-p` | $0.25 | $0.90 | — | — | E2EE |
@@ -193,8 +183,8 @@ These models switch to higher rates once a request's input passes the threshold.
 | GPT-5.5 Pro | `openai-gpt-55-pro` | 272K tokens | $60.00 | $270.00 | — | — |
 | GPT-5.6 Luna | `openai-gpt-56-luna` | 272K tokens | $0.40 | $1.80 | $0.04 | $0.50 |
 | GPT-5.6 Luna Pro | `openai-gpt-56-luna-pro` | 272K tokens | $0.40 | $1.80 | $0.04 | $0.50 |
-| GPT-5.6 Sol | `openai-gpt-56-sol` | 272K tokens | $8.00 | $30.00 | $0.80 | $10.00 |
-| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | 272K tokens | $8.00 | $30.00 | $0.80 | $10.00 |
+| GPT-5.6 Sol | `openai-gpt-56-sol` | 272K tokens | $10.00 | $45.00 | $1.00 | $12.50 |
+| GPT-5.6 Sol Pro | `openai-gpt-56-sol-pro` | 272K tokens | $10.00 | $45.00 | $1.00 | $12.50 |
 | GPT-5.6 Terra | `openai-gpt-56-terra` | 272K tokens | $4.00 | $18.00 | $0.40 | $5.00 |
 | GPT-5.6 Terra Pro | `openai-gpt-56-terra-pro` | 272K tokens | $4.00 | $18.00 | $0.40 | $5.00 |
 | GPT-6 Astra | `openai-gpt-6-astra` | 272K tokens | $20.00 | $75.00 | $2.00 | $25.00 |
@@ -255,6 +245,8 @@ Prices per image. Models with resolution options list a price for each resolutio
 | Flux 2 Max | `flux-2-max` | $0.09 | Anonymized |
 | Flux 2 Pro | `flux-2-pro` | $0.03 | Anonymized |
 | Flux 3 | `flux-3-image` | 1K: $0.12, 2K: $0.29, 4K: $0.98 | Anonymized |
+| Flux 3.1 | `flux-3-1-image` | 1K: $0.04, 2K: $0.07, 4K: $0.33 | Anonymized |
+| Flux 3.1 Fast | `flux-3-1-image-fast` | 1K: $0.02, 2K: $0.05, 4K: $0.13 | Anonymized |
 | GPT Image 1.5 | `gpt-image-1-5` | $0.26 | Anonymized |
 | GPT Image 2 | `gpt-image-2` | 1K: $0.26, 2K: $0.50, 4K: $0.83 | Anonymized |
 | GPT Image 2.5 Flare | `gpt-image-2-5-flare` | 1K: $0.07, 2K: $0.15, 4K: $0.23 | Anonymized |
@@ -344,6 +336,8 @@ Prices per edit. The edit price covers the first input image. Models with an ext
 | FireRed | `firered-image-edit` | $0.04 | — | Private |
 | Flux 2 Max | `flux-2-max-edit` | $0.12 | $0.0345 | Anonymized |
 | Flux 3 | `flux-3-image-edit` | 1K: $0.12, 2K: $0.29, 4K: $0.98 | — | Anonymized |
+| Flux 3.1 | `flux-3-1-image-edit` | 1K: $0.04, 2K: $0.07, 4K: $0.33 | — | Anonymized |
+| Flux 3.1 Fast | `flux-3-1-image-fast-edit` | 1K: $0.02, 2K: $0.05, 4K: $0.13 | — | Anonymized |
 | GPT Image 1.5 | `gpt-image-1-5-edit` | $0.31 | $0.02806 | Anonymized |
 | GPT Image 2 | `gpt-image-2-edit` | 1K: $0.34, 2K: $0.52, 4K: $0.84 | $0.0092 | Anonymized |
 | GPT Image 2.5 Flare | `gpt-image-2-5-flare-edit` | 1K: $0.08, 2K: $0.15, 4K: $0.24 | $0.00966 | Anonymized |
@@ -356,8 +350,8 @@ Prices per edit. The edit price covers the first input image. Models with an ext
 | Ideogram V4.6 | `ideogram-v4-6-edit` | 1K: $0.28, 2K: $0.28, 4K: $0.75 | — | Anonymized |
 | Kling Image 4.0 | `kling-v4-image-edit` | 2K: $0.08, 4K: $0.12 | $0.00368 | Anonymized |
 | Krea 3 | `krea-3-edit` | 1K: $0.07, 2K: $0.10, 4K: $0.15 | $0.02499985 | Anonymized |
-| Luma Uni-1 | `luma-uni-1-edit` | $0.06 | — | Anonymized |
-| Luma Uni-1 Max | `luma-uni-1-max-edit` | $0.13 | — | Anonymized |
+| Luma Uni-1 | `luma-uni-1-edit` | $0.06 | $0.00345 | Anonymized |
+| Luma Uni-1 Max | `luma-uni-1-max-edit` | $0.13 | $0.00345 | Anonymized |
 | MAI Image 2.7 | `mai-image-2-7-edit` | 1K: $0.06, 2K: $0.18 | $0.00943 | Anonymized |
 | MAI Image 2.7 Flash | `mai-image-2-7-flash-edit` | 1K: $0.02, 2K: $0.06 | $0.00299 | Anonymized |
 | MiniMax H3 Image | `minimax-h3-image-edit` | 1K: $0.06, 2K: $0.06, 4K: $0.12 | $0.01937405 | Anonymized |
@@ -497,11 +491,11 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | Grok Imagine | `grok-imagine-text-to-video-private` | Text to video | $0.0633 to $0.0886 | Private |
 | Grok Imagine | `grok-imagine-image-to-video-private` | Image to video | $0.0633 to $0.0886 | Private |
 | Grok Imagine | `grok-imagine-video-to-video-private` | Video edit | Priced by source | Private |
-| Grok Imagine 1.5 | `grok-imagine-1-5-text-to-video-private` | Text to video | $0.092 to $0.2875 | Private |
-| Grok Imagine 1.5 | `grok-imagine-1-5-image-to-video-private` | Image to video | $0.0933 to $0.2889 | Private |
+| Grok Imagine 1.5 | `grok-imagine-1-5-text-to-video-private` | Text to video | $0.06 to $0.1869 | Private |
+| Grok Imagine 1.5 | `grok-imagine-1-5-image-to-video-private` | Image to video | $0.0612 to $0.1883 | Private |
 | Grok Imagine 1.5 Lite | `grok-imagine-1-5-lite-text-to-video` | Text to video | $0.024 to $0.168 | Private |
 | Grok Imagine 1.5 Lite | `grok-imagine-1-5-lite-image-to-video` | Image to video | $0.0256 to $0.17 | Private |
-| Grok Imagine 1.5 R2V | `grok-imagine-1-5-reference-to-video-private` | Reference to video | $0.0933 to $0.1625 | Private |
+| Grok Imagine 1.5 R2V | `grok-imagine-1-5-reference-to-video-private` | Reference to video | $0.0612 to $0.106 | Private |
 | Grok Imagine R2V | `grok-imagine-reference-to-video-private` | Reference to video | $0.0633 to $0.0888 | Private |
 | HappyHorse 1.0 | `happyhorse-1-0-text-to-video` | Text to video | $0.154 to $0.264 | Anonymized |
 | HappyHorse 1.0 | `happyhorse-1-0-image-to-video` | Image to video | $0.154 to $0.264 | Anonymized |
@@ -510,6 +504,16 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | HappyHorse 1.1 | `happyhorse-1-1-text-to-video` | Text to video | $0.154 to $0.198 | Anonymized |
 | HappyHorse 1.1 | `happyhorse-1-1-image-to-video` | Image to video | $0.154 to $0.198 | Anonymized |
 | HappyHorse 1.1 Reference | `happyhorse-1-1-reference-to-video` | Reference to video | $0.154 to $0.198 | Anonymized |
+| HappyWan | `happywan-text-to-video` | Text to video | $0.0325 to $0.13 | Anonymized |
+| HappyWan | `happywan-image-to-video` | Image to video | $0.0325 to $0.13 | Anonymized |
+| HappyWan Edit | `happywan-video-to-video` | Video edit | Priced by source | Anonymized |
+| HappyWan Extend | `happywan-extend-video` | Video edit | Priced by source | Anonymized |
+| HappyWan Prime | `happywan-prime-text-to-video` | Text to video | $0.0442 to $0.182 | Anonymized |
+| HappyWan Prime | `happywan-prime-image-to-video` | Image to video | $0.0442 to $0.182 | Anonymized |
+| HappyWan Prime Edit | `happywan-prime-video-to-video` | Video edit | Priced by source | Anonymized |
+| HappyWan Prime Extend | `happywan-prime-extend-video` | Video edit | Priced by source | Anonymized |
+| HappyWan Prime Reference | `happywan-prime-reference-to-video` | Reference to video | $0.0442 to $0.182 | Anonymized |
+| HappyWan Reference | `happywan-reference-to-video` | Reference to video | $0.0325 to $0.13 | Anonymized |
 | Kling 2.5 Turbo Pro | `kling-2.5-turbo-pro-text-to-video` | Text to video | $0.0775 | Anonymized |
 | Kling 2.5 Turbo Pro | `kling-2.5-turbo-pro-image-to-video` | Image to video | $0.0775 | Anonymized |
 | Kling 2.6 Pro | `kling-2.6-pro-text-to-video` | Text to video | $0.0775 to $0.154 | Anonymized |
@@ -555,24 +559,24 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | LTX Video 2.5 Fast | `ltx-2-5-fast-image-to-video` | Image to video | $0.0989 to $0.33 | Anonymized |
 | LTX Video 2.5 Pro | `ltx-2-5-pro-text-to-video` | Text to video | $0.132 to $0.187 | Anonymized |
 | LTX Video 2.5 Pro | `ltx-2-5-pro-image-to-video` | Image to video | $0.132 to $0.187 | Anonymized |
-| MiniMax H3 | `minimax-h3-text-to-video` | Text to video | $0.10 to $0.1627 | Anonymized |
-| MiniMax H3 | `minimax-h3-image-to-video` | Image to video | $0.10 to $0.1627 | Anonymized |
+| MiniMax H3 | `minimax-h3-text-to-video` | Text to video | $0.0653 to $0.1057 | Anonymized |
+| MiniMax H3 | `minimax-h3-image-to-video` | Image to video | $0.0653 to $0.1057 | Anonymized |
 | MiniMax H3 Chili | `minimax-h3-chili-text-to-video` | Text to video | $0.0347 | Anonymized |
 | MiniMax H3 Chili | `minimax-h3-chili-image-to-video` | Image to video | $0.0394 | Anonymized |
 | MiniMax H3 Chili R2V | `minimax-h3-chili-reference-to-video` | Reference to video | $0.0483 | Anonymized |
-| MiniMax H3 Enhanced | `minimax-h3-enhanced-text-to-video` | Text to video | $0.10 to $0.1627 | Anonymized |
+| MiniMax H3 Enhanced | `minimax-h3-enhanced-text-to-video` | Text to video | $0.0653 to $0.1057 | Anonymized |
 | MiniMax H3 Hyper | `minimax-h3-hyper-text-to-video` | Text to video | $0.0305 | Anonymized |
 | MiniMax H3 Hyper | `minimax-h3-hyper-image-to-video` | Image to video | $0.0342 | Anonymized |
 | MiniMax H3 Hyper R2V | `minimax-h3-hyper-reference-to-video` | Reference to video | $0.0593 | Anonymized |
-| MiniMax H3 Max | `minimax-h3-max-text-to-video` | Text to video | $0.045 to $0.144 | Private |
-| MiniMax H3 Max | `minimax-h3-max-image-to-video` | Image to video | $0.045 to $0.144 | Private |
-| MiniMax H3 Max Multi-Angle | `minimax-h3-max-multi-angle` | Multi-angle | $0.045 to $0.144 | Private |
-| MiniMax H3 Max R2V | `minimax-h3-max-reference-to-video` | Reference to video | $0.06 to $0.192 | Private |
+| MiniMax H3 Max | `minimax-h3-max-text-to-video` | Text to video | $0.0391 to $0.1247 | Private |
+| MiniMax H3 Max | `minimax-h3-max-image-to-video` | Image to video | $0.0391 to $0.1247 | Private |
+| MiniMax H3 Max Multi-Angle | `minimax-h3-max-multi-angle` | Multi-angle | $0.0391 to $0.1247 | Private |
+| MiniMax H3 Max R2V | `minimax-h3-max-reference-to-video` | Reference to video | $0.0391 to $0.1247 | Private |
 | MiniMax H3 Max Recast | `minimax-h3-max-recast` | Video edit | Priced by source | Private |
-| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-text-to-video` | Text to video | $0.0225 to $0.072 | Private |
-| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-image-to-video` | Image to video | $0.0225 to $0.072 | Private |
-| MiniMax H3 R2V | `minimax-h3-reference-to-video` | Reference to video | $0.10 to $0.1627 | Anonymized |
-| MiniMax H3 R2V Enhanced | `minimax-h3-enhanced-reference-to-video` | Reference to video | $0.10 to $0.1627 | Anonymized |
+| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-text-to-video` | Text to video | $0.02 to $0.0623 | Private |
+| MiniMax H3 Max Turbo | `minimax-h3-max-turbo-image-to-video` | Image to video | $0.02 to $0.0623 | Private |
+| MiniMax H3 R2V | `minimax-h3-reference-to-video` | Reference to video | $0.0653 to $0.1057 | Anonymized |
+| MiniMax H3 R2V Enhanced | `minimax-h3-enhanced-reference-to-video` | Reference to video | $0.0653 to $0.1057 | Anonymized |
 | Ovi | `ovi-image-to-video` | Image to video | $0.044 | Private |
 | PixVerse C1 | `pixverse-c1-text-to-video` | Text to video | $0.0333 to $0.132 | Anonymized |
 | PixVerse C1 | `pixverse-c1-image-to-video` | Image to video | $0.0333 to $0.132 | Anonymized |
@@ -593,14 +597,14 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | Seedance 2.0 Mini | `seedance-2-0-mini-image-to-video-basic` | Image to video | $0.042 to $0.0946 | Anonymized |
 | Seedance 2.0 Mini R2V | `seedance-2-0-mini-reference-to-video-basic` | Reference to video | $0.044 to $0.0948 | Anonymized |
 | Seedance 2.0 R2V | `seedance-2-0-reference-to-video-basic` | Reference to video | $0.0879 to $0.9783 | Anonymized |
-| Seedance 2.5 | `seedance-2-5-text-to-video-basic` | Text to video | $0.1343 to $1.1421 | Anonymized |
-| Seedance 2.5 | `seedance-2-5-image-to-video-basic` | Image to video | $0.1283 to $1.1421 | Anonymized |
+| Seedance 2.5 | `seedance-2-5-text-to-video-basic` | Text to video | $0.0873 to $0.7424 | Anonymized |
+| Seedance 2.5 | `seedance-2-5-image-to-video-basic` | Image to video | $0.0834 to $0.7423 | Anonymized |
 | Seedance 2.5 Edit | `seedance-2-5-edit-video-basic` | Video edit | Quote per job | Anonymized |
-| Seedance 2.5 Flash | `seedance-2-5-flash-text-to-video-basic` | Text to video | $0.0879 to $0.19 | Anonymized |
-| Seedance 2.5 Flash | `seedance-2-5-flash-image-to-video-basic` | Image to video | $0.084 to $0.189 | Anonymized |
+| Seedance 2.5 Flash | `seedance-2-5-flash-text-to-video-basic` | Text to video | $0.0571 to $0.1235 | Anonymized |
+| Seedance 2.5 Flash | `seedance-2-5-flash-image-to-video-basic` | Image to video | $0.0546 to $0.1229 | Anonymized |
 | Seedance 2.5 Flash Edit | `seedance-2-5-flash-edit-video-basic` | Video edit | Quote per job | Anonymized |
-| Seedance 2.5 Flash R2V | `seedance-2-5-flash-reference-to-video-basic` | Reference to video | $0.0879 to $0.19 | Anonymized |
-| Seedance 2.5 R2V | `seedance-2-5-reference-to-video-basic` | Reference to video | $0.1343 to $1.1421 | Anonymized |
+| Seedance 2.5 Flash R2V | `seedance-2-5-flash-reference-to-video-basic` | Reference to video | $0.0571 to $0.1235 | Anonymized |
+| Seedance 2.5 R2V | `seedance-2-5-reference-to-video-basic` | Reference to video | $0.0873 to $0.7424 | Anonymized |
 | Topaz Video Astra | `topaz-video-astra` | Upscale | Priced by source | Anonymized |
 | Topaz Video Colorize | `topaz-video-colorize` | Enhance | Priced by source | Anonymized |
 | Topaz Video Deblur | `topaz-video-deblur` | Enhance | Priced by source | Anonymized |
@@ -623,24 +627,24 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | Wan 2.6 | `wan-2.6-text-to-video` | Text to video | $0.11 to $0.1653 | Anonymized |
 | Wan 2.6 | `wan-2.6-image-to-video` | Image to video | $0.11 to $0.1653 | Anonymized |
 | Wan 2.6 Flash | `wan-2.6-flash-image-to-video` | Image to video | $0.0553 to $0.0827 | Anonymized |
-| Wan 2.7 | `wan-2-7-text-to-video` | Text to video | $0.11 to $0.14 | Anonymized |
-| Wan 2.7 | `wan-2-7-image-to-video` | Image to video | $0.11 to $0.14 | Anonymized |
+| Wan 2.7 | `wan-2-7-text-to-video` | Text to video | $0.072 to $0.0907 | Anonymized |
+| Wan 2.7 | `wan-2-7-image-to-video` | Image to video | $0.072 to $0.0907 | Anonymized |
 | Wan 2.7 Edit | `wan-2-7-video-to-video` | Video edit | Priced by source | Anonymized |
-| Wan 2.7 Enhanced | `wan-2-7-enhanced-text-to-video` | Text to video | $0.1287 to $0.198 | Anonymized |
-| Wan 2.7 Enhanced | `wan-2-7-enhanced-image-to-video` | Image to video | $0.1287 to $0.198 | Anonymized |
-| Wan 2.7 Reference | `wan-2-7-reference-to-video` | Reference to video | $0.11 to $0.14 | Anonymized |
-| Wan 3.0 | `wan-3-0-text-to-video` | Text to video | $0.065 to $0.26 | Anonymized |
-| Wan 3.0 | `wan-3-0-image-to-video` | Image to video | $0.065 to $0.26 | Anonymized |
-| Wan 3.0 Prime | `wan-3-0-prime-text-to-video` | Text to video | $0.0884 to $0.364 | Anonymized |
-| Wan 3.0 Prime | `wan-3-0-prime-image-to-video` | Image to video | $0.0884 to $0.364 | Anonymized |
+| Wan 2.7 Enhanced | `wan-2-7-enhanced-text-to-video` | Text to video | $0.0927 to $0.1433 | Anonymized |
+| Wan 2.7 Enhanced | `wan-2-7-enhanced-image-to-video` | Image to video | $0.0927 to $0.1433 | Anonymized |
+| Wan 2.7 Reference | `wan-2-7-reference-to-video` | Reference to video | $0.072 to $0.0905 | Anonymized |
+| Wan 3.0 | `wan-3-0-text-to-video` | Text to video | $0.042 to $0.1692 | Anonymized |
+| Wan 3.0 | `wan-3-0-image-to-video` | Image to video | $0.042 to $0.1692 | Anonymized |
+| Wan 3.0 Prime | `wan-3-0-prime-text-to-video` | Text to video | $0.0573 to $0.2367 | Anonymized |
+| Wan 3.0 Prime | `wan-3-0-prime-image-to-video` | Image to video | $0.0573 to $0.2367 | Anonymized |
 | Wan 3.0 Prime Pro | `wan-3-0-prime-pro-text-to-video` | Text to video | $0.4733 to $0.5407 | Anonymized |
 | Wan 3.0 Prime Pro | `wan-3-0-prime-pro-image-to-video` | Image to video | $0.4733 to $0.5407 | Anonymized |
 | Wan 3.0 Prime Pro Reference | `wan-3-0-prime-pro-reference-to-video` | Reference to video | $0.4733 to $0.5407 | Anonymized |
-| Wan 3.0 Prime Reference | `wan-3-0-prime-reference-to-video` | Reference to video | $0.0884 to $0.364 | Anonymized |
+| Wan 3.0 Prime Reference | `wan-3-0-prime-reference-to-video` | Reference to video | $0.0573 to $0.2367 | Anonymized |
 | Wan 3.0 Pro | `wan-3-0-pro-text-to-video` | Text to video | $0.338 to $0.4227 | Anonymized |
 | Wan 3.0 Pro | `wan-3-0-pro-image-to-video` | Image to video | $0.338 to $0.4227 | Anonymized |
 | Wan 3.0 Pro Reference | `wan-3-0-pro-reference-to-video` | Reference to video | $0.338 to $0.4227 | Anonymized |
-| Wan 3.0 Reference | `wan-3-0-reference-to-video` | Reference to video | $0.065 to $0.26 | Anonymized |
+| Wan 3.0 Reference | `wan-3-0-reference-to-video` | Reference to video | $0.042 to $0.1692 | Anonymized |
 
 ## Web search and tools
 
