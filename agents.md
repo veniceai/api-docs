@@ -56,6 +56,7 @@ Python (OpenAI SDK): `OpenAI(base_url="https://api.venice.ai/api/v1", api_key=os
 Pass `venice_parameters` (object) in `/chat/completions`:
 
 - `enable_web_search`: `"auto" | "on" | "off"` — real-time web search
+- `web_search_provider`: `"exa" | "brave"`, the provider web search uses (default `exa`)
 - `enable_web_scraping`: scrape URLs found in user messages
 - `enable_web_citations`: inline citations in responses
 - `enable_x_search`: xAI native web + X/Twitter search (supported models)
