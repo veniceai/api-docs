@@ -179,6 +179,10 @@ VVV on Base, with no human in the loop.
 - Crypto RPC is per-network: `POST /crypto/rpc/{network}`, with the live slug
   list at `GET /crypto/rpc/networks`. Methods are allowlisted per chain family,
   so an EVM method against Solana returns `400`.
+- Gemini tool loops: echo `thought_signature` or
+  `extra_content.google.thought_signature` from the assistant message and each
+  `tool_calls[]` item. Dropping both returns 400. OpenAI SDKs may omit unknown
+  fields; copy them if the replayed message does not include them.
 
 ## Going deeper
 

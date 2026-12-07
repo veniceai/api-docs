@@ -6,7 +6,7 @@
 
 - **Base URL:** `https://api.venice.ai/api/v1`
 - **Auth:** `Authorization: Bearer $VENICE_API_KEY`, using the key's value, not the variable name — or **x402 wallet auth** (USDC on Base or Solana, no API key or account needed)
-- **OpenAI-compatible:** Use any OpenAI SDK; only change `base_url` and the model ID
+- **OpenAI-compatible:** Use any OpenAI SDK; only change `base_url` and the model ID. Gemini tool loops also need `thought_signature` or `extra_content.google.thought_signature` echoed back; see https://docs.venice.ai/guides/features/function-calling.md
 - **Discover models at runtime:** `GET /models` (text), `GET /models?type=image|video|tts|asr|music|embedding` (or `?type=all`) — never hardcode model lists; they change frequently
 - **Model traits:** `GET /models/traits?type=text` maps trait names such as `default`, `default_code`, and `most_uncensored` to current model IDs; `?type=image` returns traits such as `default`, `fastest`, and `highest_quality`
 - **Prices:** every model's price per token or per unit, plus web search and tool fees, at https://docs.venice.ai/pricing.md
