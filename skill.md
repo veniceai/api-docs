@@ -196,15 +196,40 @@ VVV on Base, with no human in the loop.
 
 ## Going deeper
 
-This file is a map. Venice maintains one self-contained skill per API surface,
-versioned against the OpenAPI spec, at **https://github.com/veniceai/skills**.
+This file is a map. Venice maintains one self-contained skill per API surface
+and media workflow, versioned against the OpenAPI spec, at
+**https://github.com/veniceai/skills**.
+
+Install the full set across agent runtimes (Claude Code, Cursor, Codex,
+OpenCode, Hermes, Cline, and others):
 
 ```bash
-npx skills add https://docs.venice.ai
-# or, for the full per-surface set:
-git clone https://github.com/veniceai/skills.git ~/src/venice-skills
-ln -s ~/src/venice-skills/skills ~/.claude/skills/venice
+npx -y --ignore-scripts skills@1.7.6 add veniceai/skills
 ```
+
+Or install the native plugin for your runtime:
+
+- **Claude Code** (skills + Venice MCP server, secure key prompt):
+  `claude plugin marketplace add veniceai/skills && claude plugin install venice@venice`
+- **Codex** (skills):
+  `codex plugin marketplace add veniceai/skills && codex plugin add venice@venice`
+- **Cursor** (skills, `venice` rule, Venice MCP + Docs MCP): install the Venice
+  plugin from the Cursor marketplace, or copy a clone of `veniceai/skills` into
+  `~/.cursor/plugins/local/venice`
+- **Manual clone:** link or copy each `skills/venice-*` folder directly into
+  your runtime's skills directory (for example `~/.claude/skills/venice-chat`,
+  not a nested parent symlink)
+
+To connect MCP tools directly in any MCP host, add the server to your
+user-level MCP config (never a project file) with an `INFERENCE` key in `env`:
+
+- **Venice MCP server (stdio):** `npx -y --ignore-scripts @veniceai/mcp-server@0.3.2`
+  with `VENICE_API_KEY` set in `env` (setup guide:
+  https://docs.venice.ai/guides/integrations/venice-mcp)
+- **Docs MCP server (Streamable HTTP, no key needed):**
+  `https://docs.venice.ai/mcp`
+- **CLI:** https://github.com/veniceai/venice-cli (setup guide:
+  https://docs.venice.ai/guides/integrations/venice-cli.md)
 
 | Load | For |
 | --- | --- |
