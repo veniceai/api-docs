@@ -1,6 +1,6 @@
 ---
 name: venice
-description: Build against the Venice API. OpenAI-compatible chat, image, video, audio, music, and embeddings with zero data retention and no content filtering. Use when calling api.venice.ai, picking a model at runtime, setting venice_parameters, paying with an x402 USDC wallet instead of an API key, or debugging Venice error codes.
+description: Build against the Venice API or connect Venice to an AI agent. OpenAI-compatible chat, image, video, audio, music, embeddings, decisions, web tools, and crypto RPC with zero data retention on private models and no content filtering. Use when calling api.venice.ai, picking a model at runtime, setting venice_parameters, installing Venice skills or MCP, paying with an x402 USDC wallet, or debugging Venice error codes.
 license: MIT
 compatibility: Any HTTP client. OpenAI SDKs work by overriding base_url. No Venice-specific SDK required.
 metadata:
@@ -11,14 +11,18 @@ metadata:
 # Venice API
 
 Venice is a privacy-first, uncensored, OpenAI-compatible AI platform covering
-text, image, video, audio, music, embeddings, web search and scraping, document
-parsing, and blockchain RPC. Zero data retention.
+text, image, video, audio, music, embeddings, typed decisions, web search and
+scraping, document parsing, and blockchain RPC. Private models run with zero
+data retention.
 
 ## TL;DR
 
-- **Base URL:** `https://api.venice.ai/api/v1`
-- **Auth:** `Authorization: Bearer $VENICE_API_KEY` (the key's value, not the variable name), or an x402 wallet (USDC on
-  Base or Solana) with no key and no account
+- **Base URL:** `https://api.venice.ai/api/v1` (always call `api.venice.ai`,
+  never `venice.ai`)
+- **Auth:** `Authorization: Bearer $VENICE_API_KEY` (the key's value, not the
+  variable name; use an `INFERENCE` key with a spend limit), or an x402 wallet
+  (USDC on Base or Solana) with no key and no account. Video and voice changer
+  endpoints require a Bearer API key.
 - **OpenAI-compatible:** use any OpenAI SDK and change only `base_url` and the model ID
 - **Never hardcode model IDs.** Resolve them at runtime from `GET /models` and
   `GET /models/traits`. They rotate.
@@ -53,10 +57,12 @@ The response maps trait names to whichever model currently fills that role. Text
 traits are `default`, `most_intelligent`, `most_uncensored`, `default_reasoning`,
 `default_vision`, `default_code`, and `function_calling_default`; image traits
 include `default`, `fastest`, `highest_quality`, and `most_uncensored`.
-Filter the full catalog with `GET /models?type=image|video|tts|asr|music|embedding`, or `?type=all`.
+Filter the full catalog with `GET /models?type=image|video|tts|asr|music|embedding|decision`, or `?type=all`.
 Before relying on a feature, check that model's `model_spec.capabilities` flags
 (`supportsWebSearch`, `supportsReasoning`, `supportsE2EE`, `supportsFunctionCalling`,
 `supportsVision`, and similar). Per-model pricing is on `model_spec.pricing`.
+For live uptime, TTFT, and output speed without auth, read
+https://metrics.venice.ai/v1/index.json.
 
 Common text models, as a starting point rather than a fixed list:
 
@@ -68,7 +74,7 @@ Common text models, as a starting point rather than a fixed list:
 | `deepseek-v4-flash` | 1M | Fast code and reasoning. Text only, no vision. |
 | `grok-4-3` | 1M | Adds X/Twitter search via `enable_x_search`. Vision and reasoning effort. |
 | `google-gemma-4-31b-it` | 256K | The only one here that accepts video input. Vision, logprobs, reasoning effort. |
-| `gemma-4-uncensored` | 256K | Uncensored responses. Vision, but no reasoning support. |
+| `venice-uncensored-1-2` | 128K | Uncensored responses (`most_uncensored` trait). Vision and function calling, no reasoning support. |
 
 Confirm against `GET /models` before you ship. This table is a snapshot and the
 catalog moves; the capability flags on each model are the authoritative answer.
@@ -109,6 +115,7 @@ beta. See https://docs.venice.ai/guides/features/decisions.
 Venice-only features ride in a `venice_parameters` object on `/chat/completions`:
 
 - `enable_web_search`: `"auto" | "on" | "off"`
+- `web_search_provider`: `"exa" | "brave"`, the provider web search uses (default `"exa"`)
 - `enable_web_scraping`: fetch and read URLs found in user messages
 - `enable_web_citations`: inline source citations
 - `enable_x_search`: xAI native web and X/Twitter search, on supported models
@@ -138,7 +145,8 @@ outputs (400 on models without them) and ignores hosted tools. Guide: https://do
 | API key | `Authorization: Bearer $VENICE_API_KEY` | server apps, usage analytics, bundled credits |
 | x402 wallet | `SIGN-IN-WITH-X: <base64 SIWX JSON>` | agents and serverless, no account, pay per request |
 
-x402 settles in USDC on Base or Solana. A `402` response carries a
+x402 settles in USDC on Base or Solana (video and voice changer endpoints
+require a Bearer API key, not x402). A `402` response carries a
 `PAYMENT-REQUIRED` header holding base64 JSON with the top-up instructions and a
 SIWX challenge; read the rail out of `accepts[]` rather than assuming Base.
 Signed SIWX headers are valid for **five minutes** from `issuedAt`, so mint a
@@ -149,19 +157,27 @@ VVV on Base, with no human in the loop.
 
 1. **Discover, don't hardcode.** Model IDs are deprecated and replaced regularly.
    See https://docs.venice.ai/overview/deprecations.
-2. **Quote before generating media.** Video and music get expensive. Call
-   `/video/quote` or `/audio/quote` first.
-3. **Video and music are asynchronous.** Queue, then poll `retrieve` until the
-   result is ready. No endpoint generates in one call: `/video/complete` and
-   `/audio/complete` only delete stored output after you download it.
+2. **Quote before generating media.** Video, music, and voice changer get
+   expensive. Call `/video/quote`, `/audio/quote`, or
+   `/audio/voice-changer/quote` first.
+3. **Video, music, and voice changer are asynchronous.** Queue, then poll
+   `retrieve` until the result is ready. No endpoint generates in one call:
+   `/video/complete`, `/audio/complete`, and `/audio/voice-changer/complete`
+   only delete stored output after you download it.
 4. **No content filtering.** Venice models are uncensored by default. Do not add
    refusal or moderation layers unless asked.
-5. **Pick the right privacy tier.** Models are tagged Anonymized, Private (zero
-   retention), TEE (hardware enclave), or E2EE (encrypted client-side). TEE
-   claims are verifiable at `GET /tee/attestation` and `GET /tee/signature`.
+5. **Pick the right privacy tier.** Models are tagged **Anonymized** (identity
+   obscured from the third-party provider), **Private** (zero data retention,
+   contract-enforced, on Venice-controlled GPUs or zero-data-retention partner
+   infrastructure), **TEE** (hardware-isolated GPU enclave, verifiable at
+   `GET /tee/attestation` and `GET /tee/signature`), or **E2EE** (encrypted
+   client-side, decrypted only inside a verified TEE).
    See https://docs.venice.ai/overview/privacy.
 6. **Handle errors by code, not by string.** https://docs.venice.ai/api-reference/error-codes
 7. **Respect rate limits.** Watch the `x-ratelimit-*` response headers.
+8. **Keep API keys out of repos and chat.** Use an `INFERENCE` key with a spend
+   limit from https://venice.ai/settings/api in user-level config or environment
+   variables, and never use an `ADMIN` key for inference.
 
 ## Gotchas that break working code
 
@@ -182,36 +198,75 @@ VVV on Base, with no human in the loop.
 
 ## Going deeper
 
-This file is a map. Venice maintains one self-contained skill per API surface,
-versioned against the OpenAPI spec, at **https://github.com/veniceai/skills**.
+This file is a map. Venice maintains one self-contained skill per API surface
+and media workflow, versioned against the OpenAPI spec, at
+**https://github.com/veniceai/skills**.
+
+Install the full set across agent runtimes (Claude Code, Cursor, Codex,
+OpenCode, Hermes, Cline, and others):
 
 ```bash
-npx skills add https://docs.venice.ai
-# or, for the full per-surface set:
-git clone https://github.com/veniceai/skills.git ~/src/venice-skills
-ln -s ~/src/venice-skills/skills ~/.claude/skills/venice
+npx -y --ignore-scripts skills@1.7.6 add veniceai/skills
 ```
+
+Or install the native plugin for your runtime:
+
+- **Claude Code** (skills + Venice MCP server, secure key prompt):
+  `claude plugin marketplace add veniceai/skills && claude plugin install venice@venice`
+- **Codex** (skills):
+  `codex plugin marketplace add veniceai/skills && codex plugin add venice@venice`
+- **Cursor** (skills, `venice` rule, Venice MCP + Docs MCP): install the Venice
+  plugin from the Cursor marketplace, or copy a clone of `veniceai/skills` into
+  `~/.cursor/plugins/local/venice`
+- **Manual clone:** link or copy each `skills/venice-*` folder directly into
+  your runtime's skills directory (for example `~/.claude/skills/venice-chat`,
+  not a nested parent symlink)
+
+To connect MCP tools directly in any MCP host, add the server to your
+user-level MCP config (never a project file) with an `INFERENCE` key in `env`:
+
+- **Venice MCP server (stdio):** `npx -y --ignore-scripts @veniceai/mcp-server@0.3.2`
+  with `VENICE_API_KEY` set in `env` (setup guide:
+  https://docs.venice.ai/guides/integrations/venice-mcp)
+- **Docs MCP server (Streamable HTTP, no key needed):**
+  `https://docs.venice.ai/mcp`
+- **CLI:** https://github.com/veniceai/venice-cli (setup guide:
+  https://docs.venice.ai/guides/integrations/venice-cli.md)
+
+### API reference skills
 
 | Load | For |
 | --- | --- |
-| `venice-api-overview` | endpoint map, response headers, pricing model |
-| `venice-auth` | Bearer keys, x402 / SIWX wallet auth |
+| `venice-api-overview` | endpoint map, auth modes, response headers, pricing model |
+| `venice-auth` | Bearer keys, x402 / SIWX wallet auth (Base and Solana) |
 | `venice-chat` | `/chat/completions`, streaming, tools, multimodal input |
-| `venice-text-routing` | choosing a model by privacy tier and modality |
-| `venice-models` | catalog, capability flags, pricing |
-| `venice-image-generate`, `venice-image-edit` | generation, edit, upscale |
+| `venice-responses` | `/responses`, OpenAI-compatible Responses API |
+| `venice-text-routing` | choosing a text model by privacy tier, modality, and live health |
+| `venice-models` | catalog, traits, capability flags, pricing, live metrics |
+| `venice-image-generate`, `venice-image-edit` | generation, edit, multi-edit, upscale, background removal |
 | `venice-video` | video generation, editing, upscaling, and async job lifecycle |
-| `venice-audio-speech`, `venice-audio-music`, `venice-audio-transcription` | TTS, voice cloning, music, STT |
-| `venice-embeddings`, `venice-characters`, `venice-responses` | embeddings, personas, the Responses API |
-| `venice-augment` | document parsing and web search |
-| `venice-x402`, `venice-crypto-rpc` | wallet credits, JSON-RPC proxy |
-| `venice-billing`, `venice-api-keys` | balance, usage history, key management |
-| `venice-errors` | error shapes and retry strategy |
+| `venice-audio-speech`, `venice-audio-music`, `venice-audio-transcription`, `venice-audio-voice-changer` | TTS, voice cloning, music, STT, voice changer |
+| `venice-decisions` | `/decisions` (`/systemone`), typed judgments (beta) |
+| `venice-embeddings`, `venice-characters` | embeddings, public personas |
+| `venice-augment` | document parsing, web scraping, web search (Exa, Brave, Google) |
+| `venice-x402`, `venice-crypto-rpc` | USDC wallet credits, JSON-RPC proxy |
+| `venice-billing`, `venice-api-keys` | balance, usage history and analytics, key management |
+| `venice-errors` | error shapes, status codes, retry strategy |
+
+### Workflow skills
+
+| Load | For |
+| --- | --- |
+| `venice-create-image`, `venice-create-video`, `venice-create-audio` | end-to-end image, video, music, SFX, and voiceover creation |
+| `venice-youtube-thumbnail`, `venice-product-photoshoot`, `venice-explainer-video` | thumbnails and covers, product shoots, narrated explainers |
 
 ## Reference
 
+- Short hosted skill: https://venice.ai/skill.md
 - Agent guide: https://docs.venice.ai/agents.md
 - Getting started: https://docs.venice.ai/getting-started/quick-start.md
+- Live model metrics (no API key needed): https://metrics.venice.ai/v1/index.json
+- Venice CLI: https://github.com/veniceai/venice-cli
 - Privacy tiers: https://docs.venice.ai/overview/privacy.md
 - Pricing: https://docs.venice.ai/pricing.md
 - Rate limiting: https://docs.venice.ai/api-reference/rate-limiting.md
