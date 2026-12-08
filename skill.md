@@ -61,6 +61,8 @@ Filter the full catalog with `GET /models?type=image|video|tts|asr|music|embeddi
 Before relying on a feature, check that model's `model_spec.capabilities` flags
 (`supportsWebSearch`, `supportsReasoning`, `supportsE2EE`, `supportsFunctionCalling`,
 `supportsVision`, and similar). Per-model pricing is on `model_spec.pricing`.
+For live uptime, TTFT, and output speed without auth, read
+https://metrics.venice.ai/v1/index.json.
 
 Common text models, as a starting point rather than a fixed list:
 
@@ -260,8 +262,11 @@ user-level MCP config (never a project file) with an `INFERENCE` key in `env`:
 
 ## Reference
 
+- Short hosted skill: https://venice.ai/skill.md
 - Agent guide: https://docs.venice.ai/agents.md
 - Getting started: https://docs.venice.ai/getting-started/quick-start.md
+- Live model metrics (no API key needed): https://metrics.venice.ai/v1/index.json
+- Venice CLI: https://github.com/veniceai/venice-cli
 - Privacy tiers: https://docs.venice.ai/overview/privacy.md
 - Pricing: https://docs.venice.ai/pricing.md
 - Rate limiting: https://docs.venice.ai/api-reference/rate-limiting.md
