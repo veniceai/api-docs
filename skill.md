@@ -231,21 +231,32 @@ user-level MCP config (never a project file) with an `INFERENCE` key in `env`:
 - **CLI:** https://github.com/veniceai/venice-cli (setup guide:
   https://docs.venice.ai/guides/integrations/venice-cli.md)
 
+### API reference skills
+
 | Load | For |
 | --- | --- |
-| `venice-api-overview` | endpoint map, response headers, pricing model |
-| `venice-auth` | Bearer keys, x402 / SIWX wallet auth |
+| `venice-api-overview` | endpoint map, auth modes, response headers, pricing model |
+| `venice-auth` | Bearer keys, x402 / SIWX wallet auth (Base and Solana) |
 | `venice-chat` | `/chat/completions`, streaming, tools, multimodal input |
-| `venice-text-routing` | choosing a model by privacy tier and modality |
-| `venice-models` | catalog, capability flags, pricing |
+| `venice-responses` | `/responses`, OpenAI-compatible Responses API |
+| `venice-text-routing` | choosing a text model by privacy tier, modality, and live health |
+| `venice-models` | catalog, traits, capability flags, pricing, live metrics |
 | `venice-image-generate`, `venice-image-edit` | generation, edit, multi-edit, upscale, background removal |
 | `venice-video` | video generation, editing, upscaling, and async job lifecycle |
-| `venice-audio-speech`, `venice-audio-music`, `venice-audio-transcription` | TTS, voice cloning, music, STT |
-| `venice-embeddings`, `venice-characters`, `venice-responses` | embeddings, public personas, OpenAI-compatible Responses API |
+| `venice-audio-speech`, `venice-audio-music`, `venice-audio-transcription`, `venice-audio-voice-changer` | TTS, voice cloning, music, STT, voice changer |
+| `venice-decisions` | `/decisions` (`/systemone`), typed judgments (beta) |
+| `venice-embeddings`, `venice-characters` | embeddings, public personas |
 | `venice-augment` | document parsing, web scraping, web search (Exa, Brave, Google) |
-| `venice-x402`, `venice-crypto-rpc` | wallet credits, JSON-RPC proxy |
-| `venice-billing`, `venice-api-keys` | balance, usage history, key management |
-| `venice-errors` | error shapes and retry strategy |
+| `venice-x402`, `venice-crypto-rpc` | USDC wallet credits, JSON-RPC proxy |
+| `venice-billing`, `venice-api-keys` | balance, usage history and analytics, key management |
+| `venice-errors` | error shapes, status codes, retry strategy |
+
+### Workflow skills
+
+| Load | For |
+| --- | --- |
+| `venice-create-image`, `venice-create-video`, `venice-create-audio` | end-to-end image, video, music, SFX, and voiceover creation |
+| `venice-youtube-thumbnail`, `venice-product-photoshoot`, `venice-explainer-video` | thumbnails and covers, product shoots, narrated explainers |
 
 ## Reference
 
