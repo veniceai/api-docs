@@ -477,6 +477,7 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 
 | Model | ID | Type | Per second | Privacy |
 |---|---|---|---|---|
+| Depth Anything Video | `depth-anything-video` | Enhance | Priced by source | Anonymized |
 | Flux 3 | `flux-3-text-to-video` | Text to video | $0.1872 to $0.5112 | Anonymized |
 | Flux 3 | `flux-3-image-to-video` | Image to video | $0.1872 to $0.5112 | Anonymized |
 | Flux 3 Extend | `flux-3-extend-video` | Video edit | Priced by source | Anonymized |
