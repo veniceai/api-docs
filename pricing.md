@@ -483,6 +483,12 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | Flux 3 First Last Frame | `flux-3-first-last-frame-to-video` | First and last frame | $0.1872 to $0.5112 | Anonymized |
 | Flux 3 Max | `flux-3-max-text-to-video` | Text to video | $0.2551 to $0.435 | Private |
 | Flux 3 Max | `flux-3-max-image-to-video` | Image to video | $0.2551 to $0.435 | Private |
+| Flux 3.1 | `flux-3-1-text-to-video` | Text to video | $0.132 to $0.4511 | Anonymized |
+| Flux 3.1 | `flux-3-1-image-to-video` | Image to video | $0.132 to $0.4511 | Anonymized |
+| Flux 3.1 | `flux-3-1-reference-to-video` | Reference to video | $0.143 to $0.484 | Anonymized |
+| Flux 3.1 Fast | `flux-3-1-fast-text-to-video` | Text to video | $0.11 to $0.429 | Anonymized |
+| Flux 3.1 Fast | `flux-3-1-fast-image-to-video` | Image to video | $0.11 to $0.429 | Anonymized |
+| Flux 3.1 Fast | `flux-3-1-fast-reference-to-video` | Reference to video | $0.1211 to $0.462 | Anonymized |
 | Gemini Omni Flash | `gemini-omni-flash-text-to-video` | Text to video | $0.1378 | Anonymized |
 | Gemini Omni Flash | `gemini-omni-flash-image-to-video` | Image to video | $0.1427 | Anonymized |
 | Gemini Omni Flash 1.1 | `gemini-omni-flash-1-1-text-to-video` | Text to video | $0.0389 to $0.35 | Anonymized |
