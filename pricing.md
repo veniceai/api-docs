@@ -506,16 +506,16 @@ Prices per second of video. The rate depends on resolution and audio, so each ro
 | HappyHorse 1.1 | `happyhorse-1-1-text-to-video` | Text to video | $0.154 to $0.198 | Anonymized |
 | HappyHorse 1.1 | `happyhorse-1-1-image-to-video` | Image to video | $0.154 to $0.198 | Anonymized |
 | HappyHorse 1.1 Reference | `happyhorse-1-1-reference-to-video` | Reference to video | $0.154 to $0.198 | Anonymized |
-| HappyWan | `happywan-text-to-video` | Text to video | $0.0651 to $0.26 | Anonymized |
-| HappyWan | `happywan-image-to-video` | Image to video | $0.0651 to $0.26 | Anonymized |
+| HappyWan | `happywan-text-to-video` | Text to video | $0.0455 to $0.182 | Anonymized |
+| HappyWan | `happywan-image-to-video` | Image to video | $0.0455 to $0.182 | Anonymized |
 | HappyWan Edit | `happywan-video-to-video` | Video edit | Priced by source | Anonymized |
 | HappyWan Extend | `happywan-extend-video` | Video edit | Priced by source | Anonymized |
-| HappyWan Prime | `happywan-prime-text-to-video` | Text to video | $0.0884 to $0.364 | Anonymized |
-| HappyWan Prime | `happywan-prime-image-to-video` | Image to video | $0.0884 to $0.364 | Anonymized |
+| HappyWan Prime | `happywan-prime-text-to-video` | Text to video | $0.0619 to $0.2548 | Anonymized |
+| HappyWan Prime | `happywan-prime-image-to-video` | Image to video | $0.0619 to $0.2548 | Anonymized |
 | HappyWan Prime Edit | `happywan-prime-video-to-video` | Video edit | Priced by source | Anonymized |
 | HappyWan Prime Extend | `happywan-prime-extend-video` | Video edit | Priced by source | Anonymized |
-| HappyWan Prime Reference | `happywan-prime-reference-to-video` | Reference to video | $0.0884 to $0.364 | Anonymized |
-| HappyWan Reference | `happywan-reference-to-video` | Reference to video | $0.0651 to $0.26 | Anonymized |
+| HappyWan Prime Reference | `happywan-prime-reference-to-video` | Reference to video | $0.0619 to $0.2548 | Anonymized |
+| HappyWan Reference | `happywan-reference-to-video` | Reference to video | $0.0455 to $0.182 | Anonymized |
 | Kling 2.5 Turbo Pro | `kling-2.5-turbo-pro-text-to-video` | Text to video | $0.0775 | Anonymized |
 | Kling 2.5 Turbo Pro | `kling-2.5-turbo-pro-image-to-video` | Image to video | $0.0775 | Anonymized |
 | Kling 2.6 Pro | `kling-2.6-pro-text-to-video` | Text to video | $0.0775 to $0.154 | Anonymized |
