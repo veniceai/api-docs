@@ -182,6 +182,7 @@ download_url = data.get("download_url")
 while True:
     resp = requests.post(f"{BASE_URL}/video/retrieve", headers=HEADERS,
                          json={"model": model, "queue_id": queue_id})
+    resp.raise_for_status()  # a failed job returns its error here
     if "video/mp4" in resp.headers.get("Content-Type", ""):
         with open("output.mp4", "wb") as f:
             f.write(resp.content)
@@ -219,6 +220,7 @@ while (true) {
         method: "POST", headers,
         body: JSON.stringify({model, queue_id})
     });
+    if (!resp.ok) throw new Error(`${resp.status}: ${await resp.text()}`); // a failed job returns its error here
     if (resp.headers.get("Content-Type")?.includes("video/mp4")) {
         const fs = await import("fs");
         fs.writeFileSync("output.mp4", Buffer.from(await resp.arrayBuffer()));
@@ -257,6 +259,7 @@ await fetch(`${BASE_URL}/video/complete`, {
 | `resolution` | string | Nein | `"720p"` | Modellspezifisch. Die `wan-2.5-preview`-Modelle akzeptieren zum Beispiel `"480p"`, `"720p"` oder `"1080p"`. Lies `model_spec.constraints.resolutions` aus `GET /models?type=video` aus |
 | `aspect_ratio` | string | Bedingt | - | Modellabhängig. Pflicht bei Modellen mit Aspect-Ratio-Optionen; weglassen bei Modellen ohne Aspect-Ratio-Auswahl |
 | `audio` | boolean | Bedingt | `true` (wenn unterstützt) | Nur für Modelle mit `supportsAudioConfig: true`; weglassen bei Modellen ohne Audio-Konfig |
+| `hdr` | boolean | Nein | `false` | HDR-Video generieren. Nur gültig für Modelle mit `model_spec.constraints.supportsHdr: true`, bei einer Auflösung aus `model_spec.constraints.hdrResolutions` von `GET /models?type=video`. Andernfalls wird `400` zurückgegeben |
 | `bitrate_mode` | string | Nein | `"standard"` | Nur Seedance 2.0 / 2.5. `"standard"` oder `"high"`. `high` fordert einen Encode mit höherer Qualität und größerer Datei an. Ändert den Preis nicht. Bei anderen Familien weglassen |
 | `image_url` | string | Nur für Image-to-Video | - | URL oder Base64-Data-URL des Quellbilds |
 | `audio_url` | string | Bedingt | - | URL oder Base64-Data-URL eines Referenz-Audios für Modelle mit Audio-Input |
@@ -272,6 +275,7 @@ Die Queue-Validierung ist modellspezifisch. Prüfe `/models?type=video` für die
 | `resolution` | string | Nein | `"720p"` | Modellspezifisch. Die `wan-2.5-preview`-Modelle akzeptieren zum Beispiel `"480p"`, `"720p"` oder `"1080p"`. Lies `model_spec.constraints.resolutions` aus `GET /models?type=video` aus |
 | `aspect_ratio` | string | Bedingt | - | Angeben, wenn das Modell Aspect-Ratio-Auswahl unterstützt oder verlangt |
 | `audio` | boolean | Bedingt | `true` (wenn unterstützt) | Nur gültig für Modelle mit `supportsAudioConfig: true` |
+| `hdr` | boolean | Nein | `false` | HDR-Ausgabe bepreisen. Gleiche Modell- und Auflösungsregeln wie bei queue. Der HDR-Aufschlag gilt pro Ausgabesekunde, nicht für Input-Sekunden |
 
 ### Retrieve-Request
 
@@ -317,7 +321,7 @@ Oder mit Base64:
 
 ## Preis-Quote
 
-Exakte Kosten vor der Generierung. Nur die Pricing-Inputs senden (`model`, `duration` und optional `resolution`, `aspect_ratio`, `audio`):
+Exakte Kosten vor der Generierung. Nur die Pricing-Inputs senden (`model`, `duration` und optional `resolution`, `aspect_ratio`, `audio`, `hdr`):
 
 **Request:**
 ```json
@@ -367,9 +371,9 @@ Quotes sind zeitpunktbezogen und Preise können sich ändern. Wenn Sie in Ihrer 
 | 429 | `download_url` | Rate-limitiert – oft durch viele Retries oder wiederholtes Abrufen desselben Links | Download abschließen (ein paar Retries sind ok, wenn die Verbindung abbricht), lokal speichern und ggf. `DELETE`; laufenden Zugriff über eigenes Storage realisieren |
 | 429 | `queue`, `retrieve`, `quote` (Upscale-Modelle) | Rate-limitiert. Limits gelten pro Account, nicht pro API-Key, d. h. alle deine Keys teilen sie sich. `queue` kann auch `429` zurückgeben, wenn ein Modell überlastet ist | Mit exponentiellem Backoff wiederholen; in den Standard-[Rate-Limit-Headern](/de/api-reference/rate-limiting) nachsehen, wann ein Retry möglich ist, und nicht häufiger pollen als nötig |
 | 413 | `queue` | Payload zu groß | Image-/Audio-Größe reduzieren |
-| 422 | `queue`, `retrieve` | Content-Verstoß | Prompt anpassen |
+| 422 | `queue`, `retrieve` | Content-Verstoß, oder das Video ist fehlgeschlagen. Bei `retrieve` liefert eine Ablehnung durch die Content-Policy des Providers ein `error`-Objekt mit `type: "provider_content_policy"` und `credits_refunded`; andere Fehler liefern einen `error`-String mit `credits_refunded` | Prompt anpassen oder Modell wechseln; vor dem erneuten Einreihen `credits_refunded` prüfen |
 | 500 | `queue`, `retrieve`, `complete` | Inferenz/Processing fehlgeschlagen | Mit Backoff erneut versuchen; Support kontaktieren, wenn anhaltend |
-| 503 | `retrieve` | Modell ausgelastet | Mit Backoff erneut versuchen |
+| 503 | `retrieve` | Modell ausgelastet. Ein beim Absenden gespeicherter Fehler enthält zusätzlich `credits_refunded` | Mit Backoff erneut versuchen; enthält der Body `credits_refunded`, Polling beenden und neu einreihen |
 | 503 | `queue` | Modell offline | Später erneut versuchen oder ein anderes Modell wählen |
 
 ---
@@ -382,6 +386,7 @@ Quotes sind zeitpunktbezogen und Preise können sich ändern. Wenn Sie in Ihrer 
 4. Wenn `Content-Type` `application/json` und `status` `"COMPLETED"` ist: `GET` auf den `download_url` aus der Queue-Antwort, um das Video abzuholen (siehe [Private Download-Links](#private-download-links))
 5. Wenn du `download_url` genutzt hast: Erwäge `DELETE` auf diese URL, wenn du fertig bist, um das Zeitfenster der vorsignierten URL zu verkürzen; dann optional `delete_media_on_completion: true` bei Retrieve setzen oder `/video/complete` für Queue-basiertes Cleanup aufrufen
 6. `400` als unbekannte `queue_id` und `404` als abgelaufenes oder gelöschtes Media behandeln; `429/500/503` mit Retries/Backoff abfangen
+7. Ist der Job beim Absenden fehlgeschlagen, liefert jeder Poll denselben Fehler (`400`, `413`, `422`, `500` oder `503`) mit `credits_refunded`, das angibt, ob die Credits erstattet wurden. Polling für diese `queue_id` beenden; ein erneuter Versuch liefert denselben Fehler
 
 ---
 

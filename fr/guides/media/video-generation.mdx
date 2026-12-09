@@ -182,6 +182,7 @@ download_url = data.get("download_url")
 while True:
     resp = requests.post(f"{BASE_URL}/video/retrieve", headers=HEADERS,
                          json={"model": model, "queue_id": queue_id})
+    resp.raise_for_status()  # a failed job returns its error here
     if "video/mp4" in resp.headers.get("Content-Type", ""):
         with open("output.mp4", "wb") as f:
             f.write(resp.content)
@@ -219,6 +220,7 @@ while (true) {
         method: "POST", headers,
         body: JSON.stringify({model, queue_id})
     });
+    if (!resp.ok) throw new Error(`${resp.status}: ${await resp.text()}`); // a failed job returns its error here
     if (resp.headers.get("Content-Type")?.includes("video/mp4")) {
         const fs = await import("fs");
         fs.writeFileSync("output.mp4", Buffer.from(await resp.arrayBuffer()));
@@ -257,6 +259,7 @@ await fetch(`${BASE_URL}/video/complete`, {
 | `resolution` | string | Non | `"720p"` | Spécifique au modèle. Par exemple, les modèles `wan-2.5-preview` acceptent `"480p"`, `"720p"` ou `"1080p"`. Lisez `model_spec.constraints.resolutions` depuis `GET /models?type=video` |
 | `aspect_ratio` | string | Conditionnel | - | Dépend du modèle. Requis pour les modèles qui exposent des options de ratio d'aspect ; omettre pour les modèles qui ne prennent pas en charge la sélection du ratio d'aspect |
 | `audio` | boolean | Conditionnel | `true` (lorsque pris en charge) | Valide uniquement pour les modèles avec `supportsAudioConfig: true` ; omettre pour les modèles sans prise en charge de configuration audio |
+| `hdr` | boolean | Non | `false` | Générer une vidéo HDR. Valide uniquement pour les modèles avec `model_spec.constraints.supportsHdr: true`, à une résolution listée dans `model_spec.constraints.hdrResolutions` de `GET /models?type=video`. Sinon, renvoie `400` |
 | `bitrate_mode` | string | Non | `"standard"` | Seedance 2.0 / 2.5 uniquement. `"standard"` ou `"high"`. `high` demande un encodage de meilleure qualité produisant des fichiers plus volumineux. Ne change pas le prix. Omettre pour les autres familles |
 | `image_url` | string | Uniquement pour image-to-video | - | URL ou URL data base64 de l'image source |
 | `audio_url` | string | Conditionnel | - | URL ou URL data base64 d'audio de référence pour les modèles qui prennent en charge l'entrée audio |
@@ -272,6 +275,7 @@ La validation de la mise en file d'attente est spécifique au modèle. Vérifiez
 | `resolution` | string | Non | `"720p"` | Spécifique au modèle. Par exemple, les modèles `wan-2.5-preview` acceptent `"480p"`, `"720p"` ou `"1080p"`. Lisez `model_spec.constraints.resolutions` depuis `GET /models?type=video` |
 | `aspect_ratio` | string | Conditionnel | - | À inclure lorsque le modèle sélectionné prend en charge ou requiert la sélection du ratio d'aspect |
 | `audio` | boolean | Conditionnel | `true` (lorsque pris en charge) | Valide uniquement pour les modèles avec `supportsAudioConfig: true` |
+| `hdr` | boolean | Non | `false` | Tarifer une sortie HDR. Mêmes règles de modèle et de résolution que queue. Le supplément HDR s'applique par seconde de sortie, pas aux secondes d'entrée |
 
 ### Requête Retrieve
 
@@ -317,7 +321,7 @@ Ou avec base64 :
 
 ## Devis de prix
 
-Obtenez le coût exact avant la génération. Envoyez uniquement les entrées de tarification (`model`, `duration`, et optionnellement `resolution`, `aspect_ratio`, `audio`) :
+Obtenez le coût exact avant la génération. Envoyez uniquement les entrées de tarification (`model`, `duration`, et optionnellement `resolution`, `aspect_ratio`, `audio`, `hdr`) :
 
 **Requête :**
 ```json
@@ -367,9 +371,9 @@ Les devis sont ponctuels et les prix peuvent changer. Si vous souhaitez afficher
 | 429 | `download_url` | Limite de débit atteinte — souvent due à de nombreuses nouvelles tentatives ou récupérations répétées du même lien | Terminez le téléchargement (quelques nouvelles tentatives sont acceptables si la connexion lâche), enregistrez une copie locale, et utilisez `DELETE` si vous voulez effacer le lien ; conservez l'accès continu sur votre propre stockage |
 | 429 | `queue`, `retrieve`, `quote` (modèles d'upscale) | Limite de débit atteinte. Les limites s'appliquent par compte, et non par clé API : toutes vos clés les partagent. `queue` peut aussi renvoyer `429` lorsqu'un modèle est surchargé | Réessayez avec un backoff exponentiel ; consultez les [en-têtes de limite de débit](/fr/api-reference/rate-limiting) standard pour savoir quand réessayer, et évitez d'interroger plus souvent que nécessaire |
 | 413 | `queue` | Charge utile trop volumineuse | Réduisez la taille de l'image/audio |
-| 422 | `queue`, `retrieve` | Violation de contenu | Modifiez le prompt |
+| 422 | `queue`, `retrieve` | Violation de contenu, ou la vidéo a échoué. Sur `retrieve`, un refus lié à la politique de contenu du fournisseur renvoie un objet `error` avec `type: "provider_content_policy"` et `credits_refunded` ; les autres échecs renvoient une chaîne `error` avec `credits_refunded` | Modifiez le prompt ou changez de modèle ; vérifiez `credits_refunded` avant de remettre en file d'attente |
 | 500 | `queue`, `retrieve`, `complete` | Échec d'inférence/traitement | Réessayez avec backoff ; contactez le support si persistant |
-| 503 | `retrieve` | Modèle à pleine capacité | Réessayez avec backoff |
+| 503 | `retrieve` | Modèle à pleine capacité. Un échec enregistré au moment de la soumission inclut aussi `credits_refunded` | Réessayez avec backoff ; si le corps inclut `credits_refunded`, arrêtez le polling et remettez en file d'attente |
 | 503 | `queue` | Modèle hors ligne | Réessayez plus tard ou choisissez un autre modèle |
 
 ---
@@ -382,6 +386,7 @@ Les devis sont ponctuels et les prix peuvent changer. Si vous souhaitez afficher
 4. Si le `Content-Type` est `application/json` et que le `status` est `"COMPLETED"`, faites un `GET` sur la `download_url` depuis la réponse queue pour récupérer la vidéo (voir [Liens de téléchargement privés](#liens-de-t%C3%A9l%C3%A9chargement-priv%C3%A9s))
 5. Si vous avez utilisé `download_url`, envisagez un `DELETE` sur cette URL lorsque vous avez terminé pour réduire la durée d'existence de l'URL pré-signée ; puis définissez optionnellement `delete_media_on_completion: true` sur retrieve ou appelez `/video/complete` pour un nettoyage basé sur la file d'attente
 6. Traitez `400` comme un `queue_id` inconnu et `404` comme un média expiré ou supprimé ; traitez `429/500/503` avec des nouvelles tentatives/backoff
+7. Si le job a échoué pendant sa soumission, chaque poll renvoie la même erreur (`400`, `413`, `422`, `500` ou `503`) avec `credits_refunded` indiquant si ses crédits ont été remboursés. Arrêtez le polling de ce `queue_id` ; réessayer renvoie la même erreur
 
 ---
 
