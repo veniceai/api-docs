@@ -182,6 +182,7 @@ download_url = data.get("download_url")
 while True:
     resp = requests.post(f"{BASE_URL}/video/retrieve", headers=HEADERS,
                          json={"model": model, "queue_id": queue_id})
+    resp.raise_for_status()  # a failed job returns its error here
     if "video/mp4" in resp.headers.get("Content-Type", ""):
         with open("output.mp4", "wb") as f:
             f.write(resp.content)
@@ -219,6 +220,7 @@ while (true) {
         method: "POST", headers,
         body: JSON.stringify({model, queue_id})
     });
+    if (!resp.ok) throw new Error(`${resp.status}: ${await resp.text()}`); // a failed job returns its error here
     if (resp.headers.get("Content-Type")?.includes("video/mp4")) {
         const fs = await import("fs");
         fs.writeFileSync("output.mp4", Buffer.from(await resp.arrayBuffer()));
@@ -257,6 +259,7 @@ await fetch(`${BASE_URL}/video/complete`, {
 | `resolution` | string | No | `"720p"` | Específico del modelo. Por ejemplo, los modelos `wan-2.5-preview` aceptan `"480p"`, `"720p"` o `"1080p"`. Lee `model_spec.constraints.resolutions` en `GET /models?type=video` |
 | `aspect_ratio` | string | Condicional | - | Depende del modelo. Obligatorio para modelos que exponen opciones de aspect ratio; omítelo para modelos que no admiten selección de aspect ratio |
 | `audio` | boolean | Condicional | `true` (cuando se admite) | Solo válido para modelos con `supportsAudioConfig: true`; omítelo para modelos sin soporte de configuración de audio |
+| `hdr` | boolean | No | `false` | Genera vídeo HDR. Solo válido para modelos con `model_spec.constraints.supportsHdr: true`, en una resolución incluida en `model_spec.constraints.hdrResolutions` de `GET /models?type=video`. En caso contrario, devuelve `400` |
 | `bitrate_mode` | string | No | `"standard"` | Solo Seedance 2.0 / 2.5. `"standard"` o `"high"`. `high` solicita una codificación de mayor calidad y archivos más grandes. No cambia el precio. Omítelo para otras familias |
 | `image_url` | string | Solo para image-to-video | - | URL o data URL en base64 de la imagen fuente |
 | `audio_url` | string | Condicional | - | URL o data URL en base64 del audio de referencia para modelos que admiten entrada de audio |
@@ -272,6 +275,7 @@ La validación de la cola es específica del modelo. Comprueba `/models?type=vid
 | `resolution` | string | No | `"720p"` | Específico del modelo. Por ejemplo, los modelos `wan-2.5-preview` aceptan `"480p"`, `"720p"` o `"1080p"`. Lee `model_spec.constraints.resolutions` en `GET /models?type=video` |
 | `aspect_ratio` | string | Condicional | - | Inclúyelo cuando el modelo seleccionado admita o requiera selección de aspect ratio |
 | `audio` | boolean | Condicional | `true` (cuando se admite) | Solo válido para modelos con `supportsAudioConfig: true` |
+| `hdr` | boolean | No | `false` | Calcula el precio de la salida HDR. Mismas reglas de modelo y resolución que en queue. El recargo HDR se aplica por segundo de salida, no a los segundos de entrada |
 
 ### Solicitud Retrieve
 
@@ -317,7 +321,7 @@ O con base64:
 
 ## Cotización de precio
 
-Obtén el coste exacto antes de generar. Envía solo entradas de precio (`model`, `duration` y los opcionales `resolution`, `aspect_ratio`, `audio`):
+Obtén el coste exacto antes de generar. Envía solo entradas de precio (`model`, `duration` y los opcionales `resolution`, `aspect_ratio`, `audio`, `hdr`):
 
 **Solicitud:**
 ```json
@@ -367,9 +371,9 @@ Las cotizaciones son puntuales en el tiempo y los precios pueden cambiar. Si qui
 | 429 | `download_url` | Rate-limited — a menudo por muchos reintentos o descargas repetidas del mismo enlace | Termina la descarga (algunos reintentos están bien si la conexión cae), guarda una copia local y usa `DELETE` si quieres limpiar el enlace; mantén el acceso continuado en tu propio almacenamiento |
 | 429 | `queue`, `retrieve`, `quote` (modelos de upscale) | Rate-limited. Los límites se aplican por cuenta, no por API key, así que todas tus keys los comparten. `queue` también puede devolver `429` cuando un modelo está sobrecargado | Reintenta con backoff exponencial; consulta los [headers de rate limit](/es/api-reference/rate-limiting) estándar para saber cuándo reintentar y evita hacer polling más rápido de lo necesario |
 | 413 | `queue` | Payload demasiado grande | Reduce el tamaño de imagen/audio |
-| 422 | `queue`, `retrieve` | Infracción de contenido | Modifica el prompt |
+| 422 | `queue`, `retrieve` | Infracción de contenido, o el vídeo falló. En `retrieve`, un rechazo por la política de contenido del proveedor devuelve un objeto `error` con `type: "provider_content_policy"` y `credits_refunded`; otros fallos devuelven una cadena `error` con `credits_refunded` | Modifica el prompt o cambia de modelo; comprueba `credits_refunded` antes de volver a encolar |
 | 500 | `queue`, `retrieve`, `complete` | Inferencia/procesamiento fallido | Reintenta con backoff; contacta con soporte si persiste |
-| 503 | `retrieve` | Modelo a capacidad máxima | Reintenta con backoff |
+| 503 | `retrieve` | Modelo a capacidad máxima. Un fallo guardado en el momento del envío también incluye `credits_refunded` | Reintenta con backoff; si el cuerpo incluye `credits_refunded`, deja de hacer polling y vuelve a encolar |
 | 503 | `queue` | Modelo fuera de línea | Reintenta más tarde o elige otro modelo |
 
 ---
@@ -382,6 +386,7 @@ Las cotizaciones son puntuales en el tiempo y los precios pueden cambiar. Si qui
 4. Si `Content-Type` es `application/json` y `status` es `"COMPLETED"`, haz `GET` del `download_url` de la respuesta de la cola para obtener el vídeo (consulta [Enlaces de descarga privados](#enlaces-de-descarga-privados))
 5. Si usaste `download_url`, considera hacer `DELETE` en esa URL cuando termines para reducir cuánto existe la URL pre-firmada; después, opcionalmente, establece `delete_media_on_completion: true` en retrieve o llama a `/video/complete` para limpieza basada en cola
 6. Gestiona `400` como un `queue_id` desconocido y `404` como media expirado o eliminado; gestiona `429/500/503` con reintentos/backoff
+7. Si el job falló mientras se enviaba, cada poll devuelve el mismo error (`400`, `413`, `422`, `500` o `503`) con `credits_refunded` indicando si se reembolsaron sus créditos. Deja de hacer polling de ese `queue_id`; reintentarlo devuelve el mismo error
 
 ---
 
