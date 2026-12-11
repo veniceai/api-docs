@@ -247,7 +247,6 @@ Prices per image. Models with resolution options list a price for each resolutio
 | Flux 3 | `flux-3-image` | 1K: $0.12, 2K: $0.29, 4K: $0.98 | Anonymized |
 | Flux 3.1 | `flux-3-1-image` | 1K: $0.04, 2K: $0.07, 4K: $0.33 | Anonymized |
 | Flux 3.1 Fast | `flux-3-1-image-fast` | 1K: $0.02, 2K: $0.05, 4K: $0.13 | Anonymized |
-| GPT Image 1.5 | `gpt-image-1-5` | $0.26 | Anonymized |
 | GPT Image 2 | `gpt-image-2` | 1K: $0.26, 2K: $0.50, 4K: $0.83 | Anonymized |
 | GPT Image 2.5 Flare | `gpt-image-2-5-flare` | 1K: $0.07, 2K: $0.15, 4K: $0.23 | Anonymized |
 | GPT Image 2.5 Sunburst | `gpt-image-2-5-sunburst` | 1K: $0.07, 2K: $0.15, 4K: $0.23 | Anonymized |
@@ -339,7 +338,6 @@ Prices per edit. The edit price covers the first input image. Models with an ext
 | Flux 3 | `flux-3-image-edit` | 1K: $0.12, 2K: $0.29, 4K: $0.98 | — | Anonymized |
 | Flux 3.1 | `flux-3-1-image-edit` | 1K: $0.04, 2K: $0.07, 4K: $0.33 | — | Anonymized |
 | Flux 3.1 Fast | `flux-3-1-image-fast-edit` | 1K: $0.02, 2K: $0.05, 4K: $0.13 | — | Anonymized |
-| GPT Image 1.5 | `gpt-image-1-5-edit` | $0.31 | $0.02806 | Anonymized |
 | GPT Image 2 | `gpt-image-2-edit` | 1K: $0.34, 2K: $0.52, 4K: $0.84 | $0.0092 | Anonymized |
 | GPT Image 2.5 Flare | `gpt-image-2-5-flare-edit` | 1K: $0.08, 2K: $0.15, 4K: $0.24 | $0.00966 | Anonymized |
 | GPT Image 2.5 Sunburst | `gpt-image-2-5-sunburst-edit` | 1K: $0.08, 2K: $0.15, 4K: $0.24 | $0.00966 | Anonymized |
