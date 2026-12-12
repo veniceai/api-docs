@@ -30,8 +30,8 @@ Prices per 1M tokens. Privacy is the model's [privacy tier](/overview/privacy).
 
 | Model | ID | Input | Output | Cache read | Cache write | Privacy |
 |---|---|---|---|---|---|---|
-| Abliterated Large Flash | `abliteration-abliterated-model-large-flash` | $1.25 | $2.50 | $0.125 | — | Anonymized |
-| Abliterated Large V2 | `abliteration-abliterated-model-large-v2` | $3.00 | $5.00 | $0.30 | — | Anonymized |
+| Abliterated Large Flash | `abliteration-abliterated-model-large-flash` | $1.25 | $2.50 | $0.125 | — | Private |
+| Abliterated Large V2 | `abliteration-abliterated-model-large-v2` | $3.00 | $5.00 | $0.30 | — | Private |
 | Aion 3.0 | `aion-labs-aion-3-0` | $3.75 | $7.50 | $0.9375 | — | Anonymized |
 | Aion 3.0 Mini | `aion-labs-aion-3-0-mini` | $0.875 | $1.75 | $0.225 | — | Anonymized |
 | Aion 3.5 | `aion-labs-aion-3-5` | $3.75 | $7.50 | $0.9375 | — | Anonymized |
